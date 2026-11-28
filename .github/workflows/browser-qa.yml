@@ -33,13 +33,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Load canonical site origin from site.config.json
+        run: |
+          node -e 'const c = require("./site.config.json"); console.log("SITE_ORIGIN=" + c.siteOrigin);' >> "$GITHUB_ENV"
       - name: Install pinned browser-test dependencies
         run: npm install --no-package-lock
       - name: Install Chromium and system dependencies
         run: npx playwright install --with-deps chromium
       - name: Run desktop and mobile Chromium visitor journeys
         env:
-          VELORA_BASE_URL: https://velora-75y.pages.dev
           CI: true
         run: npm run test:browser
       - name: Upload browser QA evidence
