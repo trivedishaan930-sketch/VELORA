@@ -194,3 +194,26 @@ jobs:
           ' "$RUNNER_TEMP/velora-health.json" "$PRODUCT_STATUS" "$RUNNER_TEMP/velora-products.json"
 
           echo "Production smoke checks passed: homepage, planner, budget-to-preparation journeys, style, journal articles, travel, policies, canonical URLs, robots, sitemap and API health."
+
+      - name: Install pinned browser-test dependencies
+        run: npm install --no-package-lock
+
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run desktop and mobile Chromium visitor journeys
+        env:
+          VELORA_BASE_URL: https://velora-75y.pages.dev
+          CI: true
+        run: npm run test:browser
+
+      - name: Upload browser QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: velora-browser-qa-${{ github.run_id }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
