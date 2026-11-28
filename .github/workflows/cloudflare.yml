@@ -24,10 +24,12 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22
+      - name: Load canonical site origin from site.config.json
+        run: |
+          node -e 'const c = require("./site.config.json"); console.log("SITE_ORIGIN=" + c.siteOrigin);' >> "$GITHUB_ENV"
+
 
       - name: Verify source and build public output
-        env:
-          SITE_ORIGIN: https://velora-75y.pages.dev
         run: |
           npm run check
           npm run build
@@ -42,8 +44,6 @@ jobs:
           command: pages deploy dist --project-name=velora --branch=main
 
       - name: Verify live production deployment
-        env:
-          SITE_ORIGIN: https://velora-75y.pages.dev
         run: |
           set -euo pipefail
           curl --retry 8 --retry-all-errors --retry-delay 3 -fsS "$SITE_ORIGIN/" -o "$RUNNER_TEMP/velora-home.html"
