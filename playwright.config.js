@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
-const baseURL = process.env.VELORA_BASE_URL || "https://velora-75y.pages.dev";
+const siteConfig = JSON.parse(readFileSync(new URL("./site.config.json", import.meta.url), "utf8"));
+const baseURL = process.env.VELORA_BASE_URL || process.env.SITE_ORIGIN || siteConfig.siteOrigin;
 
 export default defineConfig({
   testDir: "./tests/browser",
