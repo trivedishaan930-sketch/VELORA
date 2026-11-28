@@ -14,7 +14,7 @@ const required = [
   'experiences/index.html', 'style/index.html', 'journal/index.html', 'journal/postcards-from-blue-hour/index.html', 'journal/small-gestures/index.html', 'journal/a-night-with-no-itinerary/index.html', 'about/index.html',
   'functions/_lib/amazon.js', 'functions/_lib/http.js',
   'functions/api/health.js', 'functions/api/products.js',
-  'functions/api/admin/amazon-search.js', 'functions/api/admin/products.js',
+  'functions/api/admin/amazon-search.js', 'functions/api/admin/products.js', 'playwright.config.js', 'tests/browser/visitor-journey.spec.js',
   'migrations/0001_initial.sql', 'wrangler.toml', '_routes.json',
   'public/assets/destinations/maldives.webp',
   'public/assets/destinations/amalfi-coast.webp',
@@ -91,6 +91,16 @@ if (cachedProductResponse.status !== 200 || cachedProductBody.products?.[0]?.tit
 }
 
 const cloudflareWorkflow = fs.readFileSync(path.join(root, '.github/workflows/cloudflare.yml'), 'utf8');
+
+const packageMetadata = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+if (packageMetadata.devDependencies?.['@playwright/test'] !== '1.63.0' ||
+    packageMetadata.scripts?.['test:browser'] !== 'playwright test' ||
+    !cloudflareWorkflow.includes('npm run test:browser') ||
+    !cloudflareWorkflow.includes('playwright install --with-deps chromium')) {
+  console.error('Production deployment must install the pinned Playwright runner and execute Chromium browser QA.');
+  process.exit(1);
+}
+
 if (!cloudflareWorkflow.includes('"$SITE_ORIGIN/api/products"') ||
     !cloudflareWorkflow.includes('payload.setupRequired === true') ||
     !cloudflareWorkflow.includes('Array.isArray(payload.products)')) {
