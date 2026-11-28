@@ -21,9 +21,28 @@ for (const directory of ["privacy", "terms", "safety"]) {
   await cp(path.join(root, directory), path.join(output, directory), { recursive: true });
 }
 
-const siteOrigin = String(
-  process.env.SITE_ORIGIN || "https://velora-75y.pages.dev"
-).trim().replace(/\/+$/, "");
+const siteConfig = JSON.parse(await readFile(path.join(root, "site.config.json"), "utf8"));
+function normaliseHttpsOrigin(value, label) {
+  let parsed;
+  try {
+    parsed = new URL(String(value || "").trim());
+  } catch {
+    throw new Error(label + " must be a valid HTTPS origin.");
+  }
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password ||
+      parsed.pathname !== "/" || parsed.search || parsed.hash) {
+    throw new Error(label + " must be an HTTPS origin with no path, query or fragment.");
+  }
+  return parsed.origin;
+}
+const siteOrigin = normaliseHttpsOrigin(process.env.SITE_ORIGIN || siteConfig.siteOrigin, "SITE_ORIGIN");
+const sourceOrigins = [...new Set([
+  siteConfig.siteOrigin,
+  ...(Array.isArray(siteConfig.replaceableOrigins) ? siteConfig.replaceableOrigins : [])
+].map(origin => normaliseHttpsOrigin(origin, "replaceable origin")))];
+if (!siteConfig.cloudflarePagesProject || typeof siteConfig.cloudflarePagesProject !== "string") {
+  throw new Error("site.config.json must contain the existing Cloudflare Pages project name.");
+}
 
 const robots = [
   "User-agent: *",
@@ -52,6 +71,19 @@ const sitemapPaths = [
   "/terms/",
   "/safety/"
 ];
+
+// Rebase canonical, social and structured-data URLs to the configured origin.
+for (const route of sitemapPaths) {
+  const relativePage = route === "/" ? "index.html" : path.join(route.slice(1), "index.html");
+  const outputPath = path.join(output, relativePage);
+  let html = await readFile(outputPath, "utf8");
+  for (const sourceOrigin of sourceOrigins) {
+    if (sourceOrigin !== siteOrigin) html = html.split(sourceOrigin).join(siteOrigin);
+  }
+  const staleOrigin = sourceOrigins.find(origin => origin !== siteOrigin && html.includes(origin));
+  if (staleOrigin) throw new Error("Public metadata still contains a stale site origin on " + relativePage);
+  await writeFile(outputPath, html, "utf8");
+}
 // Inject the shared PWA manifest and root-scoped service-worker registration into
 // every public, indexable entry route. Source pages stay readable and route-specific.
 for (const route of sitemapPaths) {
