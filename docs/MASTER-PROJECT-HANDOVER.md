@@ -1,6 +1,6 @@
 # VELORA — MASTER PROJECT HANDOVER SYSTEM
 
-**Version:** 1.10  
+**Version:** 1.11  
 **Last updated:** 29 November 2026  
 **Project:** VELORA  
 **Purpose:** Permanent continuity document for every new ChatGPT conversation
@@ -802,3 +802,17 @@ Still not configured: D1 binding `DB`, Amazon Creators API credentials/eligibili
 - National Startup Awards 6.0 included Travel, Tourism & Hospitality with a ₹25 lakh sector prize, but PIB states the application window closed on 20 November 2026. Do not plan a late application.
 - Do not add personal trip plans to D1. The current privacy boundary remains browser-local until a separate consent/security/retention design is approved.
 - Next work remains: founder-side GSC URL-prefix property creation and ownership verification; verified OpenSEO binding and real search-performance baseline; real-device visitor journey/PWA privacy checks; then evidence-backed pilot design before public India Edit implementation.
+
+
+# Chromium visitor-journey QA release closeout — 29 November 2026
+
+- PR #16 merged as `56246a872a301a461d0505ec56806e76bbc17429`. It adds Playwright Test 1.63.0, `playwright.config.js`, `tests/browser/visitor-journey.spec.js`, a pre-merge browser workflow and a post-deployment browser gate in the Cloudflare workflow.
+- PR quality run `46180760621` passed. Pre-merge production browser QA run `46180760632` passed: 12 passed, 3 intentionally skipped (desktop-only offline test is not repeated in mobile viewport projects), 48.7 seconds. Artifact: `velora-browser-qa-pr-16-46180760632`.
+- Main quality run `46180937689` passed. Cloudflare production deployment, complete live smoke checks and post-deploy browser suite run `46180937723` all passed on the exact main commit `56246a872a301a461d0505ec56806e76bbc17429`. Browser suite: 12 passed, 3 intentionally skipped, 48.8 seconds. Artifact: `velora-browser-qa-46180937723`.
+- Automated Chromium coverage: all 15 published sitemap routes returned HTTP 200, exactly one H1 each, no horizontal overflow at 1440×900, 390×844 and 360×800 viewports, and no uncaught page errors. Mobile menu and Travel navigation passed at both mobile widths.
+- End-to-end browser test passed: Experiences planner → budget handoff → INR cost calculation → local budget save/load → India Arrival Ready checklist. The preparation handoff assertion confirms only version, timestamp, destination, days, travellers and selected checklist path are transferred; cost/budget fields are not included. Checklist persistence and Style Studio interaction passed. Desktop Chromium also loaded the cached Travel route after simulated network loss.
+- Important boundary: these are GitHub-hosted Chromium browser tests with responsive viewport/device emulation, not a physical Android phone, actual Chrome Android or founder-device screenshot/console session. Keep real-device PWA/offline acceptance pending.
+- Verified production scope remains unchanged: Home and Travel still expose the existing four lifestyle entry points and India inbound/outbound travel paths; sitemap remains 15 URLs. No domestic India product or route was published by this QA release.
+- Live `/api/health`: `ok=true`, `databaseConfigured=false`, `amazonCreatorsApiConfigured=false`. D1 catalogue and Amazon API remain inactive. Personal trip plans remain browser-local; no trip plan has been added to D1.
+- OpenSEO connected Google account still exposes zero Search Console properties. No clicks/impressions/query baseline can yet be reported.
+- Next exact priorities: founder-side URL-prefix Search Console property creation and ownership verification, bind the verified property in OpenSEO, then capture a real first-party search-performance baseline. Complete physical Android Chrome 360/390, 390×844 and airplane-mode QA before calling device acceptance finished. Keep domestic route selection behind evidence-based traveller/provider validation; do not publish the India Edit research as a product.
