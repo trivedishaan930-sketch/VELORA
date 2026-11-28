@@ -111,7 +111,7 @@ test("planner → budget → preparation checklist works and keeps the next-step
     costOther: "700"
   };
   for (const [id, value] of Object.entries(costs)) await page.locator("#" + id).fill(value);
-  await page.locator("#budgetContingency").fill("10");
+  await expect(page.locator("#contingencyValue")).toHaveText("10%");
   await page.locator('#budgetForm button[type="submit"]').click();
   await expect(page.locator("#estimatedTotal")).toContainText("28,270");
   await expect(page.locator("#budgetNextStep")).toBeVisible();
