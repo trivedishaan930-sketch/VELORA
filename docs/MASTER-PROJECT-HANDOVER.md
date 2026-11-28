@@ -1,6 +1,6 @@
 # VELORA — MASTER PROJECT HANDOVER SYSTEM
 
-**Version:** 1.11  
+**Version:** 1.12  
 **Last updated:** 29 November 2026  
 **Project:** VELORA  
 **Purpose:** Permanent continuity document for every new ChatGPT conversation
@@ -22,7 +22,8 @@ The near-term execution plan is in [BUSINESS-PLAN.md](../BUSINESS-PLAN.md). The 
 4. Go-to-Market, Marketing & Growth Playbook.
 5. Latest dated Foundation Audit and continuity update.
 6. `docs/INDIA-EDIT-IMPACT-AND-GOVERNMENT-PATHWAYS.md` for the evidence-led public-impact hypothesis, privacy boundaries and verified government-programme pathways.
-7. Verify current GitHub, live website, Cloudflare and OpenSEO state.
+7. `docs/REBRAND-AND-DOMAIN-MIGRATION-PLAN.md` for the founder's brand/domain timing decision, Cloudflare Pages constraints, canonical-origin configuration and safe migration sequence.
+8. Verify current GitHub, live website, Cloudflare and OpenSEO state.
 
 The North Star sets the long-term destination. The Business Plan sets the near-term operating sequence. The Foundation Audit records a dated technical snapshot. Do not confuse these different purposes.
 
@@ -71,6 +72,8 @@ VELORA का अनुभव:
 **Interface language:** English. उपयोगकर्ता के साथ बातचीत और प्रोजेक्ट रिपोर्ट सरल हिंदी/Hinglish में हो सकती है।
 
 VELORA नाम फिलहाल working brand है। कानूनी और trademark clearance पूरी तरह सत्यापित नहीं है। उपयोगकर्ता की अनुमति के बिना नाम बदलना या rebrand करना नहीं है।
+
+**Founder decision (29 November 2026):** Google Search Console setup is intentionally deferred until the final public brand and canonical custom domain are selected, legally checked, connected and ready for the public release. Do not create a Search Console property for the temporary `pages.dev` hostname in the meantime. This does not prevent Google from crawling the current public/indexable website; indexing status remains unknown because Search Console is not connected.
 
 ---
 
@@ -816,3 +819,16 @@ Still not configured: D1 binding `DB`, Amazon Creators API credentials/eligibili
 - Live `/api/health`: `ok=true`, `databaseConfigured=false`, `amazonCreatorsApiConfigured=false`. D1 catalogue and Amazon API remain inactive. Personal trip plans remain browser-local; no trip plan has been added to D1.
 - OpenSEO connected Google account still exposes zero Search Console properties. No clicks/impressions/query baseline can yet be reported.
 - Next exact priorities: founder-side URL-prefix Search Console property creation and ownership verification, bind the verified property in OpenSEO, then capture a real first-party search-performance baseline. Complete physical Android Chrome 360/390, 390×844 and airplane-mode QA before calling device acceptance finished. Keep domestic route selection behind evidence-based traveller/provider validation; do not publish the India Edit research as a product.
+
+
+# Brand, canonical domain and Search Console timing — 29 November 2026
+
+- Founder decision: do not create/connect Google Search Console for the temporary `pages.dev` hostname. Wait until the public brand and canonical custom domain are final, legally checked, connected to Cloudflare and ready for release. Do not claim this means Google has not indexed the temporary public site; current robots.txt allows crawling and indexing status is unknown.
+- Added `site.config.json` as the single source of truth for the public canonical origin, known replaceable source origins and the existing Cloudflare Pages project identifier.
+- The build now rewrites canonical links, Open Graph URLs and absolute structured-data URLs across all 15 public pages to the configured origin; robots.txt and sitemap.xml use the same origin. The `SITE_ORIGIN` environment override allows controlled alternative-origin builds.
+- Quality CI now runs the full repository/build checks at the configured current origin and again at a synthetic alternate origin. Cloudflare production smoke and browser QA obtain the current origin from the shared configuration.
+- Cloudflare account facts: Pages project name is `velora`; current generated host is `velora-75y.pages.dev`; `velora.pages.dev` is an unrelated third-party storefront. Cloudflare documentation says a generated Pages subdomain cannot be renamed in place; a different `pages.dev` slug requires deleting/recreating the Pages project. Do not delete the current project just to change the public brand.
+- Recommended later route: keep the existing Pages project and Functions configuration; attach the founder-owned custom domain in Cloudflare Pages; verify HTTPS; change `site.config.json` in a reviewed migration PR; validate canonical/social/structured-data metadata, all 15 routes, sitemap, robots, browser/PWA and API; then apply a path-preserving permanent redirect from the old Pages hostname if appropriate.
+- Public brand, custom domain, GitHub repository slug and Cloudflare Pages project name are separate identifiers. A public rebrand does not require removing every internal VELORA identifier or renaming/recreating the Cloudflare project.
+- LocalStorage plans, saved items, budgets and checklists are origin-scoped browser data. They do not automatically transfer to a new domain. Do not promise data migration; any import/export must be user-controlled and separately privacy-reviewed. Service Worker cache and PWA installation are also origin-scoped; physical Android re-install/offline acceptance is required after cutover.
+- Detailed plan and official Cloudflare/Google migration references: `docs/REBRAND-AND-DOMAIN-MIGRATION-PLAN.md`.
