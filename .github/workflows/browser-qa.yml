@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "playwright.config.js"
+      - "site.config.json"
+      - "scripts/build.mjs"
+      - "scripts/check.mjs"
       - "tests/browser/**"
       - "package.json"
       - "app.js"
