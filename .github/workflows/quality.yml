@@ -21,4 +21,6 @@ jobs:
         with:
           node-version: 22
       - name: Run repository checks and Cloudflare build
-        run: npm run check
+        run: |
+          npm run check
+          SITE_ORIGIN=https://migration-check.example npm run check
