@@ -5,10 +5,37 @@ import { spawnSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-let siteOrigin = String(process.env.SITE_ORIGIN || 'https://velora-75y.pages.dev').trim();
-while (siteOrigin.endsWith('/')) siteOrigin = siteOrigin.slice(0, -1);
+const siteConfig = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
+function normaliseHttpsOrigin(value, label) {
+  let parsed;
+  try {
+    parsed = new URL(String(value || '').trim());
+  } catch {
+    throw new Error(label + ' must be a valid HTTPS origin.');
+  }
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password ||
+      parsed.pathname !== '/' || parsed.search || parsed.hash) {
+    throw new Error(label + ' must be an HTTPS origin with no path, query or fragment.');
+  }
+  return parsed.origin;
+}
+const siteOrigin = normaliseHttpsOrigin(process.env.SITE_ORIGIN || siteConfig.siteOrigin, 'SITE_ORIGIN');
+const sourceOrigins = [...new Set([
+  siteConfig.siteOrigin,
+  ...(Array.isArray(siteConfig.replaceableOrigins) ? siteConfig.replaceableOrigins : [])
+].map(origin => normaliseHttpsOrigin(origin, 'replaceable origin')))];
+if (!siteConfig.cloudflarePagesProject || typeof siteConfig.cloudflarePagesProject !== 'string') {
+  console.error('site.config.json must contain the existing Cloudflare Pages project name.');
+  process.exit(1);
+}
+const wranglerSource = fs.readFileSync(path.join(root, 'wrangler.toml'), 'utf8');
+const wranglerProject = wranglerSource.match(/^name\s*=\s*["']([^"']+)["']/m)?.[1];
+if (wranglerProject !== siteConfig.cloudflarePagesProject) {
+  console.error('site.config.json Cloudflare Pages project name must match wrangler.toml.');
+  process.exit(1);
+}
 const required = [
-  'index.html', 'offline.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'service-worker-register.js', 'package.json',
+  'index.html', 'offline.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'service-worker-register.js', 'package.json', 'site.config.json',
   'privacy/index.html', 'terms/index.html', 'safety/index.html',
   'admin-products.html', 'admin-products.js', 'guide.css', 'site-pages.css', 'travel-tools.js', 'travel/index.html', 'travel/india-arrival-ready/index.html', 'travel/first-international-trip/index.html', 'travel/budget-planner/index.html', 'budget-planner.js', 'scripts/build.mjs',
   'experiences/index.html', 'style/index.html', 'journal/index.html', 'journal/postcards-from-blue-hour/index.html', 'journal/small-gestures/index.html', 'journal/a-night-with-no-itinerary/index.html', 'about/index.html',
@@ -91,6 +118,11 @@ if (cachedProductResponse.status !== 200 || cachedProductBody.products?.[0]?.tit
 }
 
 const cloudflareWorkflow = fs.readFileSync(path.join(root, '.github/workflows/cloudflare.yml'), 'utf8');
+if (!cloudflareWorkflow.includes('--project-name=' + siteConfig.cloudflarePagesProject)) {
+  console.error('Cloudflare deploy target does not match site.config.json.');
+  process.exit(1);
+}
+
 
 const packageMetadata = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 if (packageMetadata.devDependencies?.['@playwright/test'] !== '1.63.0' ||
@@ -137,7 +169,7 @@ const serviceWorkerCaches = {
   async delete() { return true; }
 };
 const serviceWorkerSelf = {
-  location: { origin: 'https://velora-75y.pages.dev' },
+  location: { origin: siteOrigin },
   clients: { async claim() {} },
   async skipWaiting() {},
   addEventListener(type, listener) { serviceWorkerListeners.set(type, listener); }
@@ -158,7 +190,7 @@ async function dispatchServiceWorkerFetch(request) {
   await new Promise(resolve => setImmediate(resolve));
   return { handled: responsePromise !== null, response };
 }
-const serviceWorkerOrigin = 'https://velora-75y.pages.dev';
+const serviceWorkerOrigin = siteOrigin;
 if (!serviceWorkerSource.includes('velora-shell-v15')) {
   console.error('Service worker cache version is not v15.');
   process.exit(1);
@@ -362,13 +394,15 @@ for (const page of allContentPages) {
   const title = titleStart >= 0 && titleEnd > titleStart ? source.slice(titleStart + 7, titleEnd).trim() : '';
   const headingCount = source.split('<h1').length - 1;
   const hasDescription = source.includes('name="description" content="');
-  const hasCanonical = source.includes('rel="canonical" href="' + siteOrigin + page.route + '"');
+  const sourceCanonical = source.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/i);
+  let sourceCanonicalPath = "";
+  try { sourceCanonicalPath = new URL(sourceCanonical?.[1] || "").pathname; } catch { sourceCanonicalPath = ""; }
   if (!title || title !== page.title || titlesSeen.has(title)) {
     console.error('Travel page title check failed:', page.file, title);
     process.exit(1);
   }
   titlesSeen.add(title);
-  if (headingCount !== 1 || !hasDescription || !hasCanonical ||
+  if (headingCount !== 1 || !hasDescription || !sourceCanonical || sourceCanonicalPath !== page.route ||
       (!source.includes('guide.css') && !source.includes('site-pages.css'))) {
     console.error('Travel page SEO structure failed:', page.file);
     process.exit(1);
@@ -553,6 +587,22 @@ for (const page of metadataPages) {
     console.error('Built page is missing PWA metadata or service-worker registration:', page.file);
     process.exit(1);
   }
+  const canonicalMatch = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/i);
+  const expectedCanonical = siteOrigin + page.route;
+  if (!canonicalMatch || canonicalMatch[1] !== expectedCanonical) {
+    console.error('Built canonical URL does not match the configured site origin:', page.file, canonicalMatch?.[1]);
+    process.exit(1);
+  }
+  const openGraphUrl = html.match(/<meta[^>]*property="og:url"[^>]*content="([^"]+)"/i);
+  if (openGraphUrl && openGraphUrl[1] !== expectedCanonical) {
+    console.error('Built Open Graph URL does not match the configured site origin:', page.file, openGraphUrl[1]);
+    process.exit(1);
+  }
+  const staleOrigins = sourceOrigins.filter(origin => origin !== siteOrigin && html.includes(origin));
+  if (staleOrigins.length) {
+    console.error('Built HTML still contains a replaced origin:', page.file, staleOrigins.join(', '));
+    process.exit(1);
+  }
 }
 if (!fs.existsSync(path.join(dist, 'manifest.webmanifest')) ||
     !fs.existsSync(path.join(dist, 'service-worker-register.js'))) {
@@ -560,6 +610,11 @@ if (!fs.existsSync(path.join(dist, 'manifest.webmanifest')) ||
   process.exit(1);
 }
 const sitemapContent = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+const robotsContent = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
+if (!robotsContent.includes('Sitemap: ' + siteOrigin + '/sitemap.xml')) {
+  console.error('Built robots.txt does not point to the configured sitemap origin.');
+  process.exit(1);
+}
 for (const page of allContentPages) {
   if (!sitemapContent.includes('<loc>' + siteOrigin + page.route + '</loc>')) {
     console.error('Travel page missing from sitemap:', page.route);
