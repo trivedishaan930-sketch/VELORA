@@ -1,7 +1,7 @@
 # VELORA — MASTER PROJECT HANDOVER SYSTEM
 
-**Version:** 1.9  
-**Last updated:** 28 November 2026  
+**Version:** 1.10  
+**Last updated:** 29 November 2026  
 **Project:** VELORA  
 **Purpose:** Permanent continuity document for every new ChatGPT conversation
 
@@ -21,7 +21,8 @@ The near-term execution plan is in [BUSINESS-PLAN.md](../BUSINESS-PLAN.md). The 
 3. Current Business Plan.
 4. Go-to-Market, Marketing & Growth Playbook.
 5. Latest dated Foundation Audit and continuity update.
-6. Verify current GitHub, live website, Cloudflare and OpenSEO state.
+6. `docs/INDIA-EDIT-IMPACT-AND-GOVERNMENT-PATHWAYS.md` for the evidence-led public-impact hypothesis, privacy boundaries and verified government-programme pathways.
+7. Verify current GitHub, live website, Cloudflare and OpenSEO state.
 
 The North Star sets the long-term destination. The Business Plan sets the near-term operating sequence. The Foundation Audit records a dated technical snapshot. Do not confuse these different purposes.
 
@@ -787,3 +788,17 @@ Still not configured: D1 binding `DB`, Amazon Creators API credentials/eligibili
 - The domestic travel idea is a research hypothesis, not a live feature or booking service. Start with 3–5 rigorously sourced pilot routes only after evidence and user validation. Wedding Season Edit is an editorial use case, not supplier inventory.
 - Market evidence reviewed includes Ministry of Tourism's 2025 domestic visit data (noting Kumbh Mela effect), the 27 Sep 2026 Dekho Apna Desh 2.0 / National Digital Tourism Stack announcement, competitor product pages and June 2026 wedding travel coverage. Strategy source URLs and limitations are in the India strategy document.
 - Search Console still has no verified property in the connected account. D1 and Amazon Creators API remain unconfigured. Follow activation steps only after the founder completes required account-level approval and setup.
+
+
+# India Edit public-impact and funding readiness — 29 November 2026
+
+- Added `docs/INDIA-EDIT-IMPACT-AND-GOVERNMENT-PATHWAYS.md` as an internal, source-linked research memo. It is not public website copy, a government partnership claim or a funding application.
+- Code, Home, Travel Hub and sitemap review confirms the India-domestic journey is not yet in the public navigation or sitemap. The existing India-to-India document is strategy only. Do not represent it as launched.
+- Working product hypothesis: an evidence-led domestic travel decision and local-experience layer combining source freshness/provenance, journey feasibility, transparent budget assumptions, careful local-provider access and AI-assisted planning with abstention when evidence is missing.
+- NDTS / Dekho Apna Desh 2.0 official launch announcement (27 Sep 2026) sets a collaborative direction with a January 2027 pilot planned. No public VELORA partner approval or API onboarding specification has been verified; do not claim integration.
+- Madhya Pradesh programme research: State Innovation Challenge offers up to ₹1 crore for selected concepts addressing high-impact socio-economic problems; current open call was not verified. MP Startup Seed Fund offers up to ₹30 lakh via empanelled incubators, subject to DPIIT recognition within two years, market-fit/scale criteria and prior-grant limits. See the research memo for full conditions and sources.
+- MP Product/Prototype reimbursement up to ₹15 lakh is a later-stage route; MP SOP asks for TRL 7+ and a product revenue run-rate of at least ₹10,000/month.
+- NIDHI-PRAYAS 2.0 explicitly excludes pure software, e-commerce, service and app-based solutions; it requires a tangible physical science/technology product. It is not a fit for the current VELORA website/AI itinerary proposition.
+- National Startup Awards 6.0 included Travel, Tourism & Hospitality with a ₹25 lakh sector prize, but PIB states the application window closed on 20 November 2026. Do not plan a late application.
+- Do not add personal trip plans to D1. The current privacy boundary remains browser-local until a separate consent/security/retention design is approved.
+- Next work remains: founder-side GSC URL-prefix property creation and ownership verification; verified OpenSEO binding and real search-performance baseline; real-device visitor journey/PWA privacy checks; then evidence-backed pilot design before public India Edit implementation.
