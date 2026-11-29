@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
 const publishFiles = [
   "index.html", "offline.html", "styles.css", "app.js", "admin-products.html",
-  "admin-products.js", "guide.css", "site-pages.css", "travel-tools.js", "budget-planner.js", "service-worker-register.js", "manifest.webmanifest", "sw.js", "_headers", "_routes.json"
+  "admin-products.js", "guide.css", "site-pages.css", "compass.css", "compass.js", "travel-tools.js", "budget-planner.js", "service-worker-register.js", "manifest.webmanifest", "sw.js", "_headers", "_routes.json"
 ];
 
 await rm(output, { recursive: true, force: true });
@@ -14,6 +14,7 @@ await mkdir(output, { recursive: true });
 for (const file of publishFiles) await cp(path.join(root, file), path.join(output, file));
 await cp(path.join(root, "public"), path.join(output, "public"), { recursive: true });
 await cp(path.join(root, "travel"), path.join(output, "travel"), { recursive: true });
+await cp(path.join(root, "compass"), path.join(output, "compass"), { recursive: true });
 for (const directory of ["experiences", "style", "journal", "about"]) {
   await cp(path.join(root, directory), path.join(output, directory), { recursive: true });
 }
@@ -61,6 +62,7 @@ const sitemapPaths = [
   "/travel/first-international-trip/",
   "/travel/budget-planner/",
   "/experiences/",
+  "/compass/",
   "/style/",
   "/journal/",
   "/journal/postcards-from-blue-hour/",
@@ -93,6 +95,7 @@ for (const route of sitemapPaths) {
   const closingHead = html.indexOf("</head>");
   if (closingHead < 0) throw new Error("Public page is missing </head>: " + relativePage);
   const additions = [];
+  let changed = false;
   if (!html.includes('<link rel="manifest" href="/manifest.webmanifest">')) {
     additions.push('<link rel="manifest" href="/manifest.webmanifest">');
   }
@@ -101,8 +104,31 @@ for (const route of sitemapPaths) {
   }
   if (additions.length) {
     html = html.slice(0, closingHead) + additions.join("") + html.slice(closingHead);
-    await writeFile(outputPath, html, "utf8");
+    changed = true;
   }
+
+  // Add the Compass to existing navigation groups without duplicating it on
+  // the Compass route itself. Keep page, mobile and travel navigation aligned.
+  const navigationGroups = [
+    { open: '<nav class="page-nav"', close: '</nav>' },
+    { open: '<nav class="mobile-nav"', close: '</nav>' },
+    { open: '<div class="guide-nav-links"', close: '</div>' }
+  ];
+  for (const group of navigationGroups) {
+    const start = html.indexOf(group.open);
+    if (start < 0) continue;
+    const closeAt = html.indexOf(group.close, start);
+    if (closeAt < 0) continue;
+    const end = closeAt + group.close.length;
+    let navigation = html.slice(start, end);
+    const experiencesLink = '<a href="/experiences/">Experiences</a>';
+    if (!navigation.includes('href="/compass/"') && navigation.includes(experiencesLink)) {
+      navigation = navigation.replace(experiencesLink, experiencesLink + '<a href="/compass/">Compass</a>');
+      html = html.slice(0, start) + navigation + html.slice(end);
+      changed = true;
+    }
+  }
+  if (changed) await writeFile(outputPath, html, "utf8");
 }
 
 const sitemap = [
