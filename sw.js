@@ -1,11 +1,11 @@
 /* VELORA multi-page offline shell. Cache pages first, photos independently. */
 // Bump this version whenever a precached HTML, CSS, JavaScript or offline asset changes.
-const CACHE_NAME = 'velora-shell-v15';
+const CACHE_NAME = 'velora-shell-v16';
 const CORE_ASSETS = [
   './', './index.html', './offline.html', './styles.css', './site-pages.css', './app.js', './manifest.webmanifest',
   './public/icons/velora-mark.svg', './public/icons/velora-192.png', './public/icons/velora-512.png',
-  './guide.css', './travel-tools.js', './service-worker-register.js', './travel/',
-  './experiences/', './style/', './journal/', './journal/postcards-from-blue-hour/',
+  './guide.css', './compass.css', './compass.js', './travel-tools.js', './service-worker-register.js', './travel/',
+  './experiences/', './compass/', './style/', './journal/', './journal/postcards-from-blue-hour/',
   './journal/small-gestures/', './journal/a-night-with-no-itinerary/', './about/',
   './travel/india-arrival-ready/', './travel/first-international-trip/',
   './privacy/', './terms/', './safety/', './budget-planner.js', './travel/budget-planner/'
