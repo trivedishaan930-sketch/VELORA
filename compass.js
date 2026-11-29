@@ -152,6 +152,17 @@
     const priorities = answers.priorities.map(value => priorityLabels[value]);
     const environment = settings.join(' + ');
     const keyPriority = answers.priorities[0] ? priorityDescription(answers.priorities[0]) : 'Keep the practical basics clear, then leave room for a little spontaneity.';
+    const settingAdvice = {
+      nature: 'For nature-led time, check actual access, weather and route effort before choosing a walk or outdoor stay.',
+      city: 'For a city experience, build around one walkable neighbourhood or cultural anchor rather than crossing the city repeatedly.',
+      coast: 'For a coast or water setting, check local conditions and access, then protect an unhurried stretch near the water.',
+      food: 'For food and craft, look for a clearly described local experience and support makers or providers with transparent details.',
+      creative: 'For design-led time, choose one gallery, studio, store or considered space and allow time to notice the details.',
+      outdoors: 'For active time, match the route to your ability and check conditions, equipment and the provider before setting out.'
+    };
+    const socialAdvice = companyDescription(answers.company);
+    const paceAdvice = paceDescription(answers.pace);
+    const firstMove = focus.first + ' ' + settingAdvice[answers.settings[0]] + ' ' + socialAdvice + ' ' + paceAdvice;
     const summary = focus.summary + ' Your preferred setting is ' + environment.toLowerCase() +
       ', with ' + paceLabels[answers.pace].toLowerCase() + ' time and ' +
       companyLabels[answers.company].toLowerCase() + '.';
@@ -169,7 +180,7 @@
       profile: {
         title: focus.title,
         summary,
-        firstMove: focus.first,
+        firstMove,
         environment,
         company: companyLabels[answers.company],
         companyNote: companyDescription(answers.company),
@@ -220,10 +231,17 @@
     } catch { return false; }
   }
 
+  function validateBlueprint(value) {
+    return Boolean(value && value.version === 1 && typeof value.createdAt === 'string' &&
+      validateAnswers(value.answers) && value.profile &&
+      typeof value.profile.title === 'string' && typeof value.profile.summary === 'string' &&
+      typeof value.profile.firstMove === 'string' && Array.isArray(value.profile.priorities));
+  }
+
   function updateSavedPanel() {
     let stored = null;
     try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch {}
-    savedPanel.hidden = !validateAnswers(stored?.answers || {});
+    savedPanel.hidden = !validateBlueprint(stored);
   }
 
   form.addEventListener('change', event => {
@@ -299,7 +317,7 @@
     document.body.append(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     announce('A text copy of your blueprint is ready.');
   });
 
@@ -313,7 +331,7 @@
   document.getElementById('loadSavedBlueprint').addEventListener('click', () => {
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (!stored || !validateAnswers(stored.answers)) {
+      if (!validateBlueprint(stored)) {
         updateSavedPanel();
         announce('No valid saved blueprint was found on this device.');
         return;
