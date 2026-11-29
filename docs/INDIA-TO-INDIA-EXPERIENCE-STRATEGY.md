@@ -1,12 +1,18 @@
 # VELORA India-to-India Experience Strategy
 
 **Working concept:** The VELORA India Edit  
-**Status:** Product strategy and research hypothesis, not a launch or inventory claim  
+**Status:** Internal research hypothesis only; public launch, route and navigation option not approved  
 **Research reviewed:** 28 November 2026
+
+## Founder decision — no public India Edit option for now (29 November 2026)
+
+This document is an internal research brief, not an implementation ticket. Do not add an India-to-India option to homepage, navigation, Travel hub, sitemap or public route. The candidate `/travel/india/` path is a planning placeholder only and must not be created or linked yet. Continue traveller/provider research privately. Public implementation requires a validated pilot, sourced and maintainable data, privacy/device acceptance and a separate explicit founder release decision.
+
+This follows the binding Product Quality First rule: feature count is not a success metric; every capability must solve a demonstrated visitor problem and have a measurable outcome.
 
 ## 1. Product thesis
 
-Build a dedicated India-domestic journey inside VELORA Travel, not a separate brand or unrelated website. Working route: `/travel/india/`.
+If later evidence supports it and the founder approves a release, build a focused India-domestic journey inside the existing VELORA Travel department—not a separate brand or unrelated website. The candidate `/travel/india/` route is not approved for development or publication at this stage.
 
 Positioning hypothesis:
 
@@ -124,13 +130,13 @@ Evaluate both familiar anchors and less-promoted alternatives. The final pilot l
 
 ## 9. Release sequence and success measures
 
-**Phase A — research/design:** map query clusters and SERP intent; shortlist pilot routes; interview or test with Indian travellers; build the page template and provenance model.
+**Phase A — internal research only:** map query clusters and SERP intent; validate the highest-cost traveller problems; interview Indian travellers and small providers; check official data, real source freshness, route feasibility, local capacity, accessibility and provider readiness. No public route, page or navigation entry is authorised in this phase.
 
-**Phase B — minimum useful domestic experience:** publish a small set of thoroughly sourced guides; add an India mode to the travel journey; connect the existing local planner and budget estimate without pretending either is live booking or live pricing.
+**Phase B — private prototype/test only (requires evidence gate):** test a minimal workflow privately with participants and providers. Do not publish it or expose unverified information to general visitors.
 
-**Phase C — trustworthy utility:** add dated price-source snapshots, route/provider links, source review reminders and an honest review-link module. Only build integrations after provider terms, uptime, privacy and cost are assessed.
+**Phase C — possible public pilot (not scheduled or approved):** only after the problem is validated, the prototype measurably improves a visitor task, sources/providers are maintainable, privacy/safety/device acceptance passes, and the founder separately approves a public release. The pilot must remain small and be reviewed against explicit success/stop criteria.
 
-**Phase D — connected ecosystem:** add occasion/style/culture modules and later Concierge orchestration when each department is genuinely useful and its data flows are safe.
+**Phase D — later expansion (not pre-approved):** further integrations or cross-department links are considered only if the public pilot demonstrates user value and each addition independently passes the Product Quality First Charter.
 
 Measure:
 - Qualified non-brand organic clicks and impressions (after verified Search Console connection).
