@@ -16,7 +16,9 @@ Before making changes, read [`docs/MASTER-PROJECT-HANDOVER.md`](docs/MASTER-PROJ
 
 Latest foundation audit: [`docs/FOUNDATION-AUDIT-2026-11-25.md`](docs/FOUNDATION-AUDIT-2026-11-25.md). It records the verified baseline and prioritized roadmap as of 25 Nov 2026; treat it as dated and re-check current state.
 
-Current execution references: [`docs/PRODUCT-COMPASS-BRIEF.md`](docs/PRODUCT-COMPASS-BRIEF.md), [`docs/VISITOR-JOURNEY-QA-AND-ACTIVATION.md`](docs/VISITOR-JOURNEY-QA-AND-ACTIVATION.md), [`docs/INDIA-TO-INDIA-EXPERIENCE-STRATEGY.md`](docs/INDIA-TO-INDIA-EXPERIENCE-STRATEGY.md), and [`docs/REBRAND-AND-DOMAIN-MIGRATION-PLAN.md`](docs/REBRAND-AND-DOMAIN-MIGRATION-PLAN.md). These are dated QA/strategy records, not claims that pending device or backend tasks are complete.
+Current execution references: [`docs/PRODUCT-COMPASS-BRIEF.md`](docs/PRODUCT-COMPASS-BRIEF.md), [`docs/VISITOR-JOURNEY-QA-AND-ACTIVATION.md`](docs/VISITOR-JOURNEY-QA-AND-ACTIVATION.md), [`docs/INDIA-TO-INDIA-EXPERIENCE-STRATEGY.md`](docs/INDIA-TO-INDIA-EXPERIENCE-STRATEGY.md), and [`docs/REBRAND-AND-DOMAIN-MIGRATION-PLAN.md`](docs/REBRAND-AND-DOMAIN-MIGRATION-PLAN.md).
+
+Brand-name research and current screened-out candidates: [`docs/BRAND-NAME-SCREENING-2026-11-29.md`](docs/BRAND-NAME-SCREENING-2026-11-29.md). No final brand name has been selected. These are dated QA/strategy records, not claims that pending device or backend tasks are complete.
 
 Public canonical origin and Cloudflare Pages project mapping: [`site.config.json`](site.config.json). Keep the public brand, custom domain, GitHub repository slug and Cloudflare Pages project name as separate decisions.
 
