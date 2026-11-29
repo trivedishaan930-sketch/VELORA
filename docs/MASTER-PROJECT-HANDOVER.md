@@ -1,6 +1,6 @@
 # VELORA — MASTER PROJECT HANDOVER SYSTEM
 
-**Version:** 1.14  
+**Version:** 1.15  
 **Last updated:** 29 November 2026  
 **Project:** VELORA  
 **Purpose:** Permanent continuity document for every new ChatGPT conversation
@@ -11,6 +11,9 @@
 
 ## Strategic source of truth — read this before planning new work
 
+The founder-approved, binding product constraint is [PRODUCT-QUALITY-FIRST-CHARTER.md](PRODUCT-QUALITY-FIRST-CHARTER.md): do not expand feature count; improve the existing product and release a new capability only after evidence proves a real visitor problem and measurable value. This rule takes precedence over older roadmap language about future departments or proposed features.
+
+
 The active Compass product brief and real-user validation plan are in [docs/PRODUCT-COMPASS-BRIEF.md](PRODUCT-COMPASS-BRIEF.md). This describes the browser-first personalisation feature and its boundaries; it does not claim that the feature is live before PR #19 is merged and production acceptance passes.
 
 The complete long-term business and product direction is documented in [docs/PRODUCT-NORTH-STAR-AND-LONG-TERM-ROADMAP.md](PRODUCT-NORTH-STAR-AND-LONG-TERM-ROADMAP.md). It defines the international eight-department vision, product thesis, target audiences, Moment-to-Memory user journey, monetization architecture, search strategy, technical direction, safety requirements, roadmap gates and periodic audit scorecard.
@@ -19,11 +22,12 @@ The near-term execution plan is in [BUSINESS-PLAN.md](../BUSINESS-PLAN.md). The 
 
 **Reading order for every new project chat:**
 1. This Master Project Handover System.
-2. Product North Star & Long-Term Roadmap.
+2. Product Quality First Charter (binding scope and release gate).
+3. Product North Star & Long-Term Roadmap.
 3. Current Business Plan.
 4. Go-to-Market, Marketing & Growth Playbook.
 5. Latest dated Foundation Audit and continuity update.
-6. `docs/INDIA-EDIT-IMPACT-AND-GOVERNMENT-PATHWAYS.md` for the evidence-led public-impact hypothesis, privacy boundaries and verified government-programme pathways.
+6. `docs/INDIA-EDIT-IMPACT-AND-GOVERNMENT-PATHWAYS.md` for the evidence-led public-impact hypothesis, privacy boundaries and verified government-programme pathways. India Edit is internal research only; no public option or route is approved.
 7. `docs/REBRAND-AND-DOMAIN-MIGRATION-PLAN.md` for the founder's brand/domain timing decision, Cloudflare Pages constraints, canonical-origin configuration and safe migration sequence.
 8. Verify current GitHub, live website, Cloudflare and OpenSEO state.
 
@@ -187,18 +191,15 @@ VELORA नाम फिलहाल working brand है। कानूनी �
 
 VELORA का vision व्यापक है, लेकिन एक साथ सभी विभागों को अधूरा बनाकर लॉन्च नहीं करना है।
 
-रणनीति:
+### Founder-approved operating rule (29 November 2026): Product Quality First — No Feature Expansion Without Proven Value
 
-1. पहले पूरी वेबसाइट और मौजूदा infrastructure का audit।
-2. Core brand identity, navigation और architecture को मजबूत करना।
-3. Travel विभाग को एक उपयोगी, भरोसेमंद और differentiated experience के रूप में विकसित करना।
-4. ऐसा architecture रखना जिसमें बाकी सात विभाग बाद में व्यवस्थित रूप से जोड़े जा सकें।
-5. Concierge और shared user experience को धीरे-धीरे वास्तविक बनाना।
-6. हर नए विभाग को research, user value, technical feasibility और monetization के आधार पर विकसित करना।
+**हम VELORA को features की संख्या बढ़ाकर बड़ा नहीं बनाएँगे। हर नई सुविधा को visitor की वास्तविक समस्या हल करनी होगी। अभी कोई नया department, public section, navigation item, tool या speculative integration नहीं जोड़ना है।**
 
-किसी एक विभाग को बेहतर बनाना पूरे VELORA की पहचान बदलने का कारण नहीं होना चाहिए।
+अगला काम existing product को वास्तविक impact, reliability, privacy, speed, accessibility, accuracy और world-class premium execution में बेहतर करना है। पुराने roadmap में आठ विभाग VELORA की दीर्घकालीन ecosystem vision हैं; वे अभी आठ नए build projects की अनुमति नहीं हैं।
 
-Travel की market research या competition analysis के आधार पर VELORA को travel-only brand में कभी सीमित मत करना।
+किसी नई capability पर तभी विचार होगा जब वास्तविक user problem, evidence, existing workflow gap, measurable success metric, total maintenance cost, data provenance, privacy/safety review और explicit release gate मौजूद हों। केवल competitor feature, trend, attractive mock-up, AI label या grant opportunity feature बनाने का कारण नहीं है।
+
+India-to-India / India Edit अभी internal research और pilot-validation track है। इसका कोई public navigation link, homepage card, landing page, route या sitemap entry नहीं बनानी है।
 
 ---
 
@@ -440,7 +441,11 @@ Amazon Associates India की उपलब्धता को international mar
 
 ## 12. Research और Decision-Making Rules
 
-जब भी किसी नए विभाग या feature पर काम हो:
+जब भी किसी नए विभाग या feature का प्रस्ताव आए (याद रहे: वर्तमान निर्णय नए विभाग/feature launch को रोकता है; नीचे के checks केवल भविष्य में exception पर लागू होंगे):
+
+- पहले [Product Quality First Charter](PRODUCT-QUALITY-FIRST-CHARTER.md) का अनिवार्य gate लागू करो।
+- मौजूदा feature सुधारना प्राथमिकता है; नया feature तब तक NO-GO रहेगा जब तक founder-approved evidence gate पूरा न हो।
+- No speculative feature additions, placeholder sections, duplicate tools or vanity features.
 
 - वास्तविक market और competitor research करो।
 - केवल popular होने के कारण feature मत जोड़ो।
@@ -859,3 +864,13 @@ Still not configured: D1 binding `DB`, Amazon Creators API credentials/eligibili
 - Additional exact/near-exact conflicts include VIRELUNE (US cosmetics/UK registration/company), VEYLORA (US registered jewellery mark and current e-commerce/technology uses), AVENYRA/AVENLYRA (Indian trademark/brand use; .com registered and artist/retail uses), LUMERIVA (US class 26 filing), AELIVORA (US class 6 filing), AVELUNE (Canadian class 20 and US jewellery filings plus apparel retailer), NUVELLARA (US registration) and SOLAVELLE (Korean lifestyle brand and US filing).
 - Do not select a name solely from a search-engine no-results page or pages.dev slug availability. Official IP India Public Search and wider international trademark/company/app/social screening remain mandatory.
 - Detailed dated evidence/links and the screened-out names list are in docs/BRAND-NAME-SCREENING-2026-11-29.md.
+
+
+# Founder product-scope decision — 29 November 2026
+
+- **Binding rule:** VELORA is not to be made “bigger” by feature count. Each proposed capability must solve a real visitor problem and prove measurable utility. Until that evidence exists, do not add new departments, public sections, navigation items, routes, tools or speculative integrations.
+- **Current execution posture:** improve and verify what already exists. Prioritise real visitor outcomes, reliability, privacy, information accuracy, accessibility, speed, mobile usability and premium consistency over net-new features.
+- **Long-term vision:** the eight-department ecosystem remains the destination, but older roadmap language is not immediate permission or a build queue.
+- **India Edit:** founder decision is internal research/pilot validation only. Do not surface an India-to-India option on the public website or create a route, homepage card, navigation link or sitemap URL until traveller/provider evidence is collected, a real pilot is validated and the founder explicitly approves release.
+- **Browser QA correction:** PR checks must test the PR's own built preview, not a production host that has not yet received the PR. Post-deployment QA separately tests the real production host. The Compass PR #19 used this separation and its release browser suite passed; keep these two gates distinct.
+- The complete binding criteria are in `docs/PRODUCT-QUALITY-FIRST-CHARTER.md`.

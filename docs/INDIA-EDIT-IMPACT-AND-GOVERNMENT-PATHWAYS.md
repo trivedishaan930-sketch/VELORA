@@ -1,7 +1,7 @@
 # VELORA India Edit — Public Impact & Government Pathways
 
 **Research date:** 29 November 2026  
-**Status:** Internal product and funding-readiness memo; not a public promise, government partnership, application, award or approval  
+**Status:** Internal research only; public product/route not approved. Not a public promise, government partnership, application, award or approval  
 **Parent product:** VELORA — Romance, Connection & Lifestyle Ecosystem  
 **Product area:** Travel & Destinations → The VELORA India Edit  
 **Related strategy:** [India-to-India Experience Strategy](INDIA-TO-INDIA-EXPERIENCE-STRATEGY.md)
@@ -9,6 +9,9 @@
 ---
 
 ## 1. Executive decision
+
+**Founder decision (29 November 2026):** India Edit remains completely off the visitor-facing website for now. Do not add a homepage card, navigation option, public landing page, `/travel/india/` route, sitemap entry or promotional placeholder. Continue the research privately; a public pilot requires documented traveller/provider validation, reliable sourced information, mobile/privacy acceptance and a separate explicit founder release decision. This decision also follows the VELORA Product Quality First Charter: no new feature or page without evidence of a real visitor problem and measurable value.
+
 
 VELORA can plausibly build a technology-enabled domestic travel product with real public value, but the innovation must be more than an AI chatbot, a destination list or a generic itinerary generator.
 
@@ -199,16 +202,16 @@ These are programme pathways, not approvals or guaranteed awards. Programme rule
 
 The full research, competitor comparison, grants analysis and internal validation plan belong in project documentation—not copied verbatim onto a visitor landing page.
 
-The public-facing product should eventually express the useful outcome:
+Only after the research gates and separate founder release approval, a future public product could express the useful outcome:
 - “Explore India” as a clear domestic travel path;
 - a small number of genuinely researched trip/experience clusters;
 - transparent origins, journey assumptions, budgets, freshness and source links;
 - useful local experiences/providers with accurate verification labels;
 - tools that demonstrably work on mobile and low-bandwidth connections.
 
-As checked on 29 November 2026, the current Home and Travel pages still expose the four main lifestyle departments and the two travel directions (international inbound to India and India outbound). The India-domestic journey is not yet implemented in the public navigation, travel hub or sitemap. The existing India-to-India strategy is an internal research document, not a live visitor feature.
+As checked on 29 November 2026, the current Home and Travel pages expose the four main lifestyle entry points and the two current travel directions (international inbound to India and India outbound). The India-domestic journey is not implemented in the public navigation, travel hub or sitemap. This is intentional and founder-approved: the India-to-India strategy is internal research only, not a public option, route or live visitor feature.
 
-Do not publish a thin “India Edit” placeholder or copy this memo to the website. First validate the pilot routes and finish the outstanding visitor-journey/privacy QA gates; then build a real domestic path and verify it on production.
+Do not publish a thin “India Edit” placeholder or copy this memo to the website. First validate traveller and provider problems, source reliability, local readiness and a measurable pilot outcome. Complete all visitor-journey/privacy/device QA and obtain separate founder approval before any public implementation is proposed. Until then, keep every India Edit asset internal.
 
 ## 10. Immediate execution sequence
 

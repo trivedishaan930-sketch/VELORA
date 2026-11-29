@@ -142,3 +142,8 @@ No API key is required. Keep `.env` files out of Git. Future AI, booking, paymen
 ## Production deployment
 
 See docs/CLOUDFLARE-DEPLOYMENT.md for Cloudflare Pages + Functions + D1, free-tier limits, Amazon Creators API setup and hosting cutover.
+
+
+## Product operating rule
+
+- [Product Quality First Charter](docs/PRODUCT-QUALITY-FIRST-CHARTER.md) — binding rule against feature-count growth; prioritise proven visitor value and strengthen existing experiences.
