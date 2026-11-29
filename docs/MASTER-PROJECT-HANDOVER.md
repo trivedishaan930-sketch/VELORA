@@ -1,6 +1,6 @@
 # VELORA — MASTER PROJECT HANDOVER SYSTEM
 
-**Version:** 1.12  
+**Version:** 1.13  
 **Last updated:** 29 November 2026  
 **Project:** VELORA  
 **Purpose:** Permanent continuity document for every new ChatGPT conversation
@@ -10,6 +10,8 @@
 
 
 ## Strategic source of truth — read this before planning new work
+
+The active Compass product brief and real-user validation plan are in [docs/PRODUCT-COMPASS-BRIEF.md](PRODUCT-COMPASS-BRIEF.md). This describes the browser-first personalisation feature and its boundaries; it does not claim that the feature is live before PR #19 is merged and production acceptance passes.
 
 The complete long-term business and product direction is documented in [docs/PRODUCT-NORTH-STAR-AND-LONG-TERM-ROADMAP.md](PRODUCT-NORTH-STAR-AND-LONG-TERM-ROADMAP.md). It defines the international eight-department vision, product thesis, target audiences, Moment-to-Memory user journey, monetization architecture, search strategy, technical direction, safety requirements, roadmap gates and periodic audit scorecard.
 
@@ -832,3 +834,20 @@ Still not configured: D1 binding `DB`, Amazon Creators API credentials/eligibili
 - Public brand, custom domain, GitHub repository slug and Cloudflare Pages project name are separate identifiers. A public rebrand does not require removing every internal VELORA identifier or renaming/recreating the Cloudflare project.
 - LocalStorage plans, saved items, budgets and checklists are origin-scoped browser data. They do not automatically transfer to a new domain. Do not promise data migration; any import/export must be user-controlled and separately privacy-reviewed. Service Worker cache and PWA installation are also origin-scoped; physical Android re-install/offline acceptance is required after cutover.
 - Detailed plan and official Cloudflare/Google migration references: `docs/REBRAND-AND-DOMAIN-MIGRATION-PLAN.md`.
+
+
+# VELORA Compass and production-acceptance correction — 29 November 2026
+
+- PR #19 (feat/velora-experience-compass-2026-11-29) adds the /compass/ route, editorial responsive UI, deterministic local preference matching, personal Experience Blueprint, explicit browser-local save/delete, text export, homepage invitation, privacy disclosure, navigation, sitemap inclusion, PWA shell v16 and build/route/privacy checks. Full product boundary and proposed 8–12-person usability plan: docs/PRODUCT-COMPASS-BRIEF.md.
+- Compass is not an external AI model, personality or health assessment, verified travel recommender, route/price lookup or booking product. Visitor answers are processed locally; nothing is stored until the visitor explicitly saves the blueprint. No free text or sensitive personal fields are collected.
+- CI quality run 46212854118 passed on feature head 8bf77ce1f41458789db9d10b2c1b0eec26265724: current canonical origin and synthetic alternate-origin build/check both passed.
+- First browser QA run 46212854165 failed for a test-environment reason: pull-request Browser QA pointed to the existing production pages.dev website, so the new unmerged /compass/ route was not yet there and the old homepage was returned. This is not recorded as a Compass code pass or a feature failure.
+- Corrective change: PR Browser QA now starts a local static server from the pull-request's freshly built dist/ output at http://127.0.0.1:4173; post-deployment Cloudflare browser QA continues to target the actual live production URL. Re-run both CI gates and inspect any additional user-flow failure before merge. Never skip the test or merge on quality-only green.
+- PR #19 is not merged, Compass is not live, no deployment has happened from this PR. Keep current production unchanged until PR checks pass.
+- Founder confirmed that current pages.dev site may remain discoverable by Google Search until final rebrand. Keep robots.txt crawl-allowing and do not add noindex. GSC remains deferred until the final name and Pages hostname are selected and the new project is deployed.
+- Founder approved a zero-custom-domain migration: create a second Cloudflare Pages project with the final new brand slug and free *.pages.dev host; deploy the complete GitHub main code plus Pages Functions to it; validate all routes, assets, API setup states, canonicals, sitemap, PWA, desktop/mobile browser and Android device acceptance; only after that switch public links/canonical and prepare old-host redirects.
+- Cloudflare Pages currently documents 100 projects per account on Free, the wrangler pages project create <PROJECT-NAME> command, and direct upload deployment. The final new project can therefore be a separate Pages project without buying a custom domain, subject to account capacity and slug availability. The generated URL may receive a random suffix if the desired slug is taken. References: Cloudflare Pages limits; Wrangler Pages commands; Direct Upload guide.
+- Keep the old Pages project live until the replacement works. If the old pages.dev site has been indexed or has bookmarks, do not delete it immediately after launch: deletion destroys the old host's ability to return a path-preserving 301. Prefer retaining the old project as a redirect shell for as long as redirects are needed; only retire it after a deliberate SEO/data/PWA decision. Browser localStorage, saved plans and PWA cache are origin-scoped and will not automatically transfer to the new pages.dev origin.
+- Current working brand candidate after first open-web screen: ELAROVA (provisional only; no official Indian/global trademark clearance, domain/project slug availability or legal opinion is claimed). Do not replace public VELORA branding or create the project until exact name is screened through official trademark registers in relevant classes/markets, MCA/business registries, app stores, social handles, and Cloudflare project availability.
+- Preliminary names screened and deprioritised: OVELIA (Indian advertised marks found in classes 14 and 35 plus cosmetics usage); AUREVIA (several current/recent trademark records in different markets/classes); AVENORA (existing company/brand and USPTO application); ORRIVA (active Indian ORRIVA PAYTAB company record and finance/business association); AVIORA (existing Indian AI/event, skincare and jewelry/retail brands). These are conflict signals, not a legal determination.
+- Next release gates: rerun browser suite on the local PR build at 1440×900, 390×844 and 360×800; verify Compass answer validation, max-two selection, exact personalised output, opt-in save, reload, export and delete, and zero API calls; fix all additional failures; merge only when quality and browser are both green; then production deploy/smoke and post-deploy browser suite. Physical Android Chrome/PWA acceptance remains separate.
