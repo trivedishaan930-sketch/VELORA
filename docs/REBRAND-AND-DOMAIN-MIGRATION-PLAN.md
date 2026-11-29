@@ -147,7 +147,7 @@ Cloudflare's current Pages Free documentation lists a limit of 100 projects per 
 - Direct Upload: https://developers.cloudflare.com/pages/get-started/direct-upload/
 
 **Recommended execution sequence:**
-1. Complete legal/market brand screening and choose the exact brand spelling. The current provisional candidate is ELAROVA, not approved for public use or trademark filing yet.
+1. Complete legal/market brand screening and choose the exact brand spelling. No brand finalist is currently selected. ELAROVA has been removed after further exact-name/business-use screening. See docs/BRAND-NAME-SCREENING-2026-11-29.md for dated evidence and screened-out candidates.
 2. Change only the internal deployment configuration/project name in a reviewed PR after the new name is selected.
 3. Create the new Pages project with the final slug and production branch main; use the existing GitHub repository's complete dist/ artifact and Pages Functions through Wrangler Direct Upload from GitHub Actions. Do not manually copy a partial subset of files.
 4. Review project-level environment variables and bindings. Current production health reports databaseConfigured=false and amazonCreatorsApiConfigured=false; no D1 visitor trip-plan database is configured. Any future non-empty secret/binding must be migrated deliberately and securely, never copied into source control.
