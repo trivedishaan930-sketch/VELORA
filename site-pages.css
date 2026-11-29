@@ -141,3 +141,13 @@ body.site-page .mobile-nav a{font:500 20px/1.3 var(--serif);padding:13px 0}
  .page-footer-main nav a{font-size:10px}.page-footer-bottom{display:block;line-height:1.9}
 }
 @media(prefers-reduced-motion:reduce){.gateway-card,.gateway-card>img,.page-button,.page-nav a:after{transition:none!important}}
+
+/* Homepage entry point for the VELORA Compass. */
+.compass-invitation{display:grid;grid-template-columns:1fr 1.05fr auto;align-items:center;gap:26px;margin-top:25px;padding:25px 28px;background:linear-gradient(115deg,#182f40,#263f48);color:#fff;border:1px solid rgba(215,179,106,.32);box-shadow:0 18px 42px rgba(16,26,44,.09)}
+.compass-invitation .page-kicker{color:#e3c995}
+.compass-invitation h2{margin:6px 0 0;color:#fff;font:500 clamp(24px,2.7vw,34px)/1.1 var(--serif)}
+.compass-invitation h2 em{color:#e3c995;font-weight:400}
+.compass-invitation>p{max-width:410px;margin:0;color:rgba(255,255,255,.75);font-size:12px;line-height:1.75}
+.compass-invitation .page-button{white-space:nowrap}
+@media(max-width:950px){.compass-invitation{grid-template-columns:1fr 1fr}.compass-invitation .page-button{grid-column:1/-1;justify-self:start}}
+@media(max-width:600px){.compass-invitation{grid-template-columns:1fr;gap:12px;margin-top:15px;padding:20px}.compass-invitation h2{font-size:27px}.compass-invitation>p{font-size:11px}.compass-invitation .page-button{width:100%}}

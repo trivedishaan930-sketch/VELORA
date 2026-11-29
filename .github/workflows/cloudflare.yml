@@ -56,6 +56,7 @@ jobs:
           grep -Fq 'navigator.serviceWorker.register("/sw.js"' "$RUNNER_TEMP/velora-service-worker-register.js"
           grep -Fq "<link rel=\"canonical\" href=\"$SITE_ORIGIN/\">" "$RUNNER_TEMP/velora-home.html"
           grep -Fq 'href="/experiences/"' "$RUNNER_TEMP/velora-home.html"
+          grep -Fq 'href="/compass/"' "$RUNNER_TEMP/velora-home.html"
           grep -Fq 'href="/travel/"' "$RUNNER_TEMP/velora-home.html"
           grep -Fq 'href="/style/"' "$RUNNER_TEMP/velora-home.html"
           grep -Fq 'href="/journal/"' "$RUNNER_TEMP/velora-home.html"
@@ -91,6 +92,16 @@ jobs:
           grep -Fq "href=\"$SITE_ORIGIN/experiences/\"" "$RUNNER_TEMP/velora-experiences.html"
           grep -Fq 'id="plannerForm"' "$RUNNER_TEMP/velora-experiences.html"
           grep -Fq 'id="planBudgetCurrency"' "$RUNNER_TEMP/velora-experiences.html"
+
+          curl --retry 8 --retry-all-errors --retry-delay 3 -fsS "$SITE_ORIGIN/compass/" -o "$RUNNER_TEMP/velora-compass.html"
+          grep -Fq '<title>The VELORA Compass | Find Your Experience Style</title>' "$RUNNER_TEMP/velora-compass.html"
+          grep -Fq "href=\"$SITE_ORIGIN/compass/\"" "$RUNNER_TEMP/velora-compass.html"
+          grep -Fq 'id="compassForm"' "$RUNNER_TEMP/velora-compass.html"
+          grep -Fq 'not a psychological assessment' "$RUNNER_TEMP/velora-compass.html"
+          curl --retry 8 --retry-all-errors --retry-delay 3 -fsS "$SITE_ORIGIN/compass.js" -o "$RUNNER_TEMP/velora-compass.js"
+          grep -Fq 'velora.compass.blueprint.v1' "$RUNNER_TEMP/velora-compass.js"
+          curl --retry 8 --retry-all-errors --retry-delay 3 -fsS "$SITE_ORIGIN/compass.css" -o "$RUNNER_TEMP/velora-compass.css"
+          grep -Fq '.compass-result' "$RUNNER_TEMP/velora-compass.css"
 
           curl --retry 8 --retry-all-errors --retry-delay 3 -fsS "$SITE_ORIGIN/style/" -o "$RUNNER_TEMP/velora-style.html"
           grep -Fq '<title>Personal Style & Travel Outfits | VELORA</title>' "$RUNNER_TEMP/velora-style.html"
@@ -135,7 +146,8 @@ jobs:
           curl --retry 8 --retry-all-errors --retry-delay 3 -fsS "$SITE_ORIGIN/sw.js" -o "$RUNNER_TEMP/velora-sw.js"
           grep -Fq "url.pathname.startsWith('/api/')" "$RUNNER_TEMP/velora-sw.js"
           grep -Fq "request.headers.has('Authorization')" "$RUNNER_TEMP/velora-sw.js"
-          grep -Fq 'velora-shell-v15' "$RUNNER_TEMP/velora-sw.js"
+          grep -Fq 'velora-shell-v16' "$RUNNER_TEMP/velora-sw.js"
+          grep -Fq "'./compass/'" "$RUNNER_TEMP/velora-sw.js"
           curl --retry 8 --retry-all-errors --retry-delay 3 -fsSI "$SITE_ORIGIN/sw.js" -o "$RUNNER_TEMP/velora-sw-headers.txt"
           grep -Eiq '^cache-control:.*no-cache.*no-store.*must-revalidate' "$RUNNER_TEMP/velora-sw-headers.txt"
           grep -Eiq '^service-worker-allowed: /' "$RUNNER_TEMP/velora-sw-headers.txt"
@@ -160,6 +172,7 @@ jobs:
           grep -Fq "<loc>$SITE_ORIGIN/travel/first-international-trip/</loc>" "$RUNNER_TEMP/velora-sitemap.xml"
           grep -Fq "<loc>$SITE_ORIGIN/travel/budget-planner/</loc>" "$RUNNER_TEMP/velora-sitemap.xml"
           grep -Fq "<loc>$SITE_ORIGIN/experiences/</loc>" "$RUNNER_TEMP/velora-sitemap.xml"
+          grep -Fq "<loc>$SITE_ORIGIN/compass/</loc>" "$RUNNER_TEMP/velora-sitemap.xml"
           grep -Fq "<loc>$SITE_ORIGIN/style/</loc>" "$RUNNER_TEMP/velora-sitemap.xml"
           grep -Fq "<loc>$SITE_ORIGIN/journal/</loc>" "$RUNNER_TEMP/velora-sitemap.xml"
           grep -Fq "<loc>$SITE_ORIGIN/about/</loc>" "$RUNNER_TEMP/velora-sitemap.xml"
@@ -193,7 +206,7 @@ jobs:
             process.exit(1);
           ' "$RUNNER_TEMP/velora-health.json" "$PRODUCT_STATUS" "$RUNNER_TEMP/velora-products.json"
 
-          echo "Production smoke checks passed: homepage, planner, budget-to-preparation journeys, style, journal articles, travel, policies, canonical URLs, robots, sitemap and API health."
+          echo "Production smoke checks passed: homepage, planner, Compass, budget-to-preparation journeys, style, journal articles, travel, policies, canonical URLs, robots, sitemap and API health."
 
       - name: Install pinned browser-test dependencies
         run: npm install --no-package-lock

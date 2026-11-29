@@ -12,6 +12,12 @@ on:
       - "package.json"
       - "app.js"
       - "experiences/**"
+      - "compass/**"
+      - "compass.css"
+      - "compass.js"
+      - "index.html"
+      - "privacy/**"
+      - "site-pages.css"
       - "travel/**"
       - "style/**"
       - "journal/**"
@@ -39,6 +45,9 @@ jobs:
       - name: Load canonical site origin from site.config.json
         run: |
           node -e 'const c = require("./site.config.json"); console.log("SITE_ORIGIN=" + c.siteOrigin);' >> "$GITHUB_ENV"
+      - name: Set local preview target for pull-request acceptance
+        if: github.event_name == 'pull_request'
+        run: echo "VELORA_BASE_URL=http://127.0.0.1:4173" >> "$GITHUB_ENV"
       - name: Install pinned browser-test dependencies
         run: npm install --no-package-lock
       - name: Install Chromium and system dependencies

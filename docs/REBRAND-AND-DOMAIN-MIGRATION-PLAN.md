@@ -135,7 +135,31 @@ Google's official migration references:
 - Change of Address tool: https://support.google.com/webmasters/answer/9370220
 - Redirects and Google Search: https://developers.google.com/search/docs/crawling-indexing/301-redirects
 
-## 8. Explicitly not done
+
+
+## 9. Founder-approved free Pages-project rebrand route (29 November 2026)
+
+The founder has clarified that custom-domain purchase is not affordable and approved a separate Cloudflare Pages project as the eventual rebrand destination. This supersedes the earlier recommendation to wait for a paid custom domain; a custom domain is not required to publish on a free *.pages.dev host.
+
+Cloudflare's current Pages Free documentation lists a limit of 100 projects per account. Wrangler provides the `wrangler pages project create <PROJECT-NAME>` and `wrangler pages deploy dist --project-name=<PROJECT-NAME> --branch=main` commands. The direct-upload guide says a newly created project is served at `<PROJECT_NAME>.pages.dev`; if the requested name is already taken, Cloudflare may append random characters. Confirm the account's actual available project count and chosen slug at creation time. Official references:
+- Pages limits: https://developers.cloudflare.com/pages/platform/limits/
+- Wrangler Pages commands: https://developers.cloudflare.com/workers/wrangler/commands/pages/
+- Direct Upload: https://developers.cloudflare.com/pages/get-started/direct-upload/
+
+**Recommended execution sequence:**
+1. Complete legal/market brand screening and choose the exact brand spelling. The current provisional candidate is ELAROVA, not approved for public use or trademark filing yet.
+2. Change only the internal deployment configuration/project name in a reviewed PR after the new name is selected.
+3. Create the new Pages project with the final slug and production branch main; use the existing GitHub repository's complete dist/ artifact and Pages Functions through Wrangler Direct Upload from GitHub Actions. Do not manually copy a partial subset of files.
+4. Review project-level environment variables and bindings. Current production health reports databaseConfigured=false and amazonCreatorsApiConfigured=false; no D1 visitor trip-plan database is configured. Any future non-empty secret/binding must be migrated deliberately and securely, never copied into source control.
+5. Deploy to the new *.pages.dev host and verify all public routes, Functions/API health and product setup responses, canonical/social/schema metadata, robots, sitemap, headers, assets, service worker, PWA installation, desktop/mobile browser suite and real Android Chrome.
+6. Change canonical origin to the new pages.dev host and update deployment workflow only after new project passes complete acceptance. Create/verify final GSC URL-prefix property only after this canonical switch; keep current site indexable until cutover.
+7. Preserve the old pages.dev project as a path-preserving redirect shell while old search results/bookmarks transition. Do not delete immediately after deployment: deletion removes the old host's ability to return 301 responses. Retire only after an explicit migration and saved-data/PWA decision.
+
+**Data/PWA warning:** localStorage, saved experience plans, checklists, Compass blueprints, service-worker caches and installed PWAs are origin-scoped. The new project has a different origin, so these items do not automatically transfer. Current export functions are user-controlled copy-out; do not silently upload visitor data to D1 or claim automatic migration.
+
+**Important distinction:** Cloudflare Pages project name, public pages.dev hostname, public brand name and GitHub repository slug are different identifiers. Keep the existing GitHub repository as the source of truth; do not delete or rename it simply to create a new Pages project.
+
+## 10. Explicitly not done
 
 - No domain has been purchased or selected.
 - No trademark clearance or legal opinion is claimed.

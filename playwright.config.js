@@ -3,6 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const siteConfig = JSON.parse(readFileSync(new URL("./site.config.json", import.meta.url), "utf8"));
 const baseURL = process.env.VELORA_BASE_URL || process.env.SITE_ORIGIN || siteConfig.siteOrigin;
+const localPreview = baseURL === "http://127.0.0.1:4173";
 
 export default defineConfig({
   testDir: "./tests/browser",
@@ -18,6 +19,14 @@ export default defineConfig({
     ["html", { outputFolder: "playwright-report", open: "never" }]
   ],
   outputDir: "test-results",
+  ...(localPreview ? {
+    webServer: {
+      command: "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
+      url: baseURL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 30000
+    }
+  } : {}),
   use: {
     baseURL,
     browserName: "chromium",

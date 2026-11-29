@@ -36,7 +36,7 @@ if (wranglerProject !== siteConfig.cloudflarePagesProject) {
 }
 const required = [
   'index.html', 'offline.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'service-worker-register.js', 'package.json', 'site.config.json',
-  'privacy/index.html', 'terms/index.html', 'safety/index.html',
+  'privacy/index.html', 'terms/index.html', 'safety/index.html', 'compass/index.html', 'compass.css', 'compass.js',
   'admin-products.html', 'admin-products.js', 'guide.css', 'site-pages.css', 'travel-tools.js', 'travel/index.html', 'travel/india-arrival-ready/index.html', 'travel/first-international-trip/index.html', 'travel/budget-planner/index.html', 'budget-planner.js', 'scripts/build.mjs',
   'experiences/index.html', 'style/index.html', 'journal/index.html', 'journal/postcards-from-blue-hour/index.html', 'journal/small-gestures/index.html', 'journal/a-night-with-no-itinerary/index.html', 'about/index.html',
   'functions/_lib/amazon.js', 'functions/_lib/http.js',
@@ -57,7 +57,7 @@ if (missing.length) {
 }
 
 const jsFiles = [
-  'app.js', 'admin-products.js', 'travel-tools.js', 'budget-planner.js', 'service-worker-register.js', 'scripts/build.mjs',
+  'app.js', 'admin-products.js', 'compass.js', 'travel-tools.js', 'budget-planner.js', 'service-worker-register.js', 'scripts/build.mjs',
   'functions/_lib/amazon.js', 'functions/_lib/http.js',
   'functions/api/health.js', 'functions/api/products.js',
   'functions/api/admin/amazon-search.js', 'functions/api/admin/products.js'
@@ -165,7 +165,7 @@ const serviceWorkerCache = {
 const serviceWorkerCaches = {
   async match() { serviceWorkerCacheMatches += 1; return null; },
   async open() { return serviceWorkerCache; },
-  async keys() { return ['velora-shell-v15']; },
+  async keys() { return ['velora-shell-v16']; },
   async delete() { return true; }
 };
 const serviceWorkerSelf = {
@@ -191,8 +191,8 @@ async function dispatchServiceWorkerFetch(request) {
   return { handled: responsePromise !== null, response };
 }
 const serviceWorkerOrigin = siteOrigin;
-if (!serviceWorkerSource.includes('velora-shell-v15')) {
-  console.error('Service worker cache version is not v15.');
+if (!serviceWorkerSource.includes('velora-shell-v16')) {
+  console.error('Service worker cache version is not v16.');
   process.exit(1);
 }
 for (const url of [
@@ -265,6 +265,25 @@ if (!plannerCurrencyBlock || supportedCurrencies.some(code => !plannerCurrencyBl
   console.error('Local-currency budget and exact traveller-count inputs are incomplete.');
   process.exit(1);
 }
+const compassPageSource = fs.readFileSync(path.join(root, 'compass/index.html'), 'utf8');
+const compassScriptSource = fs.readFileSync(path.join(root, 'compass.js'), 'utf8');
+const compassCssSource = fs.readFileSync(path.join(root, 'compass.css'), 'utf8');
+if (!compassPageSource.includes('id="compassForm"') ||
+    !compassPageSource.includes('id="compassResult"') ||
+    !compassPageSource.includes('href="/experiences/"') ||
+    !compassPageSource.includes('href="/travel/"') ||
+    !compassPageSource.includes('href="/style/"') ||
+    !compassPageSource.includes('href="/journal/"') ||
+    !compassScriptSource.includes('velora.compass.blueprint.v1') ||
+    !compassScriptSource.includes('function validateBlueprint') ||
+    !compassScriptSource.includes('localStorage.setItem(STORAGE_KEY') ||
+    !compassScriptSource.includes('localStorage.removeItem(STORAGE_KEY') ||
+    !compassCssSource.includes('@media(max-width:520px)') ||
+    !compassPageSource.includes('not a psychological assessment')) {
+  console.error('Compass personalisation, on-device save/delete, cross-department pathways or honest capability notice is incomplete.');
+  process.exit(1);
+}
+
 const budgetPageSource = fs.readFileSync(path.join(root, 'travel/budget-planner/index.html'), 'utf8');
 const budgetScriptSource = fs.readFileSync(path.join(root, 'budget-planner.js'), 'utf8');
 const travelToolsSource = fs.readFileSync(path.join(root, 'travel-tools.js'), 'utf8');
@@ -320,7 +339,7 @@ if (!aboutHtml.includes('FUTURE') || !aboutHtml.includes('VELORA AI Concierge') 
 }
 if (!html.includes('ROMANCE · CONNECTION · LIFESTYLE') || !html.includes('Start a plan') ||
     !html.includes('href="/experiences/"') || !html.includes('href="/travel/"') ||
-    !html.includes('href="/style/"') || !html.includes('href="/journal/"') || !html.includes('href="/about/"')) {
+    !html.includes('href="/style/"') || !html.includes('href="/journal/"') || !html.includes('href="/about/"') || !html.includes('href="/compass/"')) {
   console.error('The homepage brand/navigation entry points are incomplete.');
   process.exit(1);
 }
@@ -347,7 +366,7 @@ if (!siteCss.includes('.floating-concierge{display:none}') || !siteCss.includes(
   console.error('Responsive multi-page design system checks are missing.');
   process.exit(1);
 }
-if (!serviceWorker.includes('velora-shell-v15') ||
+if (!serviceWorker.includes('velora-shell-v16') ||
     !serviceWorker.includes('service-worker-register.js') ||
     !serviceWorker.includes('manifest.webmanifest') ||
     !serviceWorker.includes('couple-sunset-walk.webp') ||
@@ -373,6 +392,7 @@ const travelPages = [
 ];
 const contentPages = [
   { file: 'experiences/index.html', route: '/experiences/', title: 'Getaway & Experience Planner | VELORA' },
+  { file: 'compass/index.html', route: '/compass/', title: 'The VELORA Compass | Find Your Experience Style' },
   { file: 'style/index.html', route: '/style/', title: 'Personal Style & Travel Outfits | VELORA' },
   { file: 'journal/index.html', route: '/journal/', title: 'The VELORA Journal — Stories & Date Ideas' },
   { file: 'journal/postcards-from-blue-hour/index.html', route: '/journal/postcards-from-blue-hour/', title: 'Postcards from the Blue Hour | VELORA' },
@@ -539,7 +559,7 @@ const dist = path.join(root, 'dist');
 const publicFiles = [
   'index.html', 'offline.html', 'styles.css', 'app.js', 'admin-products.html', 'admin-products.js',
   'robots.txt', 'sitemap.xml', '_headers', '_routes.json', 'site-pages.css', 'sw.js', 'manifest.webmanifest', 'service-worker-register.js',
-  'experiences/index.html', 'style/index.html', 'journal/index.html', 'journal/postcards-from-blue-hour/index.html', 'journal/small-gestures/index.html', 'journal/a-night-with-no-itinerary/index.html', 'about/index.html',
+  'experiences/index.html', 'compass/index.html', 'compass.css', 'compass.js', 'style/index.html', 'journal/index.html', 'journal/postcards-from-blue-hour/index.html', 'journal/small-gestures/index.html', 'journal/a-night-with-no-itinerary/index.html', 'about/index.html',
   'public/assets/experiences/couple-sunset-walk.webp', 'public/assets/destinations/maldives.webp', 'public/assets/destinations/amalfi-coast.webp', 'public/assets/destinations/kyoto-garden.webp', 'public/icons/velora-mark.svg', 'guide.css', 'privacy/index.html', 'terms/index.html', 'safety/index.html', 'travel-tools.js', 'travel/index.html', 'travel/india-arrival-ready/index.html', 'travel/first-international-trip/index.html', 'travel/budget-planner/index.html', 'budget-planner.js'
 ];
 const missingDist = publicFiles.filter(file => !fs.existsSync(path.join(dist, file)));
@@ -547,9 +567,21 @@ if (missingDist.length) {
   console.error('Build output is missing files:', missingDist.join(', '));
   process.exit(1);
 }
+for (const route of ['/', '/experiences/', '/travel/', '/style/', '/journal/', '/about/']) {
+  const routeFile = route === '/' ? 'index.html' : path.join(route.slice(1), 'index.html');
+  const outputHtml = fs.readFileSync(path.join(dist, routeFile), 'utf8');
+  const navigationHasCompass = /<(?:nav|div) class="(?:page-nav|mobile-nav|guide-nav-links)"[^>]*>[\s\S]*?href="\/compass\/"/.test(outputHtml);
+  if (!navigationHasCompass) {
+    console.error('Compass navigation link missing from public route:', route);
+    process.exit(1);
+  }
+}
 const serviceWorkerDist = fs.readFileSync(path.join(dist, 'sw.js'), 'utf8');
 const headersSource = fs.readFileSync(path.join(root, '_headers'), 'utf8');
-if (!serviceWorkerDist.includes('velora-shell-v15') ||
+if (!serviceWorkerDist.includes('velora-shell-v16') ||
+    !serviceWorkerDist.includes("'./compass/'") ||
+    !serviceWorkerDist.includes("'./compass.css'") ||
+    !serviceWorkerDist.includes("'./compass.js'") ||
     !serviceWorkerDist.includes("url.pathname.startsWith('/api/')") ||
     !serviceWorkerDist.includes("request.headers.has('Authorization')") ||
     !serviceWorkerDist.includes("'./travel-tools.js'") ||
