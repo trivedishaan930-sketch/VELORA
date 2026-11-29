@@ -81,3 +81,98 @@ Previously screened out: OVELIA (Indian jewellery/retail advertised marks and co
 Next screen should produce 8–12 genuinely more distinctive coined candidates, then run exact phrase/domain/company/app/trademark public searches. Reduce to 2–3 only if clear preliminary evidence exists. Before public change, founder approval and formal IP India/global trademark checks are still required.
 
 The project may continue building and testing under VELORA as its working name; no user-facing rebrand is implied by this document.
+
+
+---
+
+## 6. Expanded public-web screening — additional naming rounds (29 November 2026)
+
+**Outcome:** No additional name met the bar for a provisional finalist. The searches below are early conflict screens, not a legal clearance opinion. A name used only as a product, company or unrelated-class mark is not automatically legally blocked; it is recorded as a brand-distinctiveness or potential-confusion risk that deserves caution.
+
+### Round 2 — exact and near-exact commercial conflicts
+
+| Candidate | Public evidence surfaced | Screening decision |
+|---|---|---|
+| SOREVANTA | Exact-name B2B outreach/marketplace use and exact domain | Remove |
+| MIREVANTA | Active UK company and an existing design-studio software product | Remove |
+| SELOVIAN | EU figurative trademark application, class 21 | Remove |
+| TAVORELLE | Existing fashion retailer product name | Remove |
+| NOREVIQUE | Active exact-name e-commerce store | Remove |
+| AUVENDRA | Exact .com domain registered | Remove |
+| ORAVENTA | Active Finnish company using the exact name | Remove |
+| ELYNDORA | Active exact-name e-commerce brand | Remove |
+| CIREVANTA | Existing financial-information / affiliate marketing product name | Remove |
+| CALIVENTO | Active company using the exact name | Remove |
+| ORIVESSA | Active e-commerce use plus US marks in cosmetics/apparel | Remove |
+| NORVESSA | US live/pending clothing mark | Remove |
+| MAVENTRA | Indian registered class 42 mark for software design/development | Remove — directly relevant class risk |
+| SOLIVANE | US live/pending class 26 application | Remove |
+| ELARUNE | Existing jewellery/ring brand use | Remove |
+| LIORENZA | Existing cafe brand and product-name use | Remove |
+| OVELIQUE | Active online home-decor store and jewellery product use | Remove |
+| CAVELUNE | Close to an existing stylised CAVÉLUNE mark; similarity needs legal review | Remove |
+| VIRESTAE | Close to VIRESTA, an active Indian e-commerce/shoe retail identity | Remove |
+| CELENZAE | Close to Cellenza / Cellenza India business identity | Remove |
+
+### Round 3 — exact/near matches and adjacent-sector overlap
+
+| Candidate | Public evidence surfaced | Screening decision |
+|---|---|---|
+| ENVELUNE | WIPO international trademark record #1675201 | Remove |
+| TIVOREA | Registered exact-name e-commerce domain/store | Remove |
+| ANORIVA | EU registered ANORIVA NATURAL COSMETICS marks, classes 3 and 35 | Remove |
+| SERALUNE | Active Indian candle/gifting e-commerce use | Remove |
+| MORAVELLE | Exact .com offered through a premium domain marketplace; not a realistic no-budget route | Remove for now |
+| AVETORIA | Active German company with the exact name | Remove |
+| ELUREVIA | US pending application and EU registration in another class | Remove |
+| SOLVINEA | UK registered mark spanning cosmetics, pharmaceuticals and beauty/medical services | Remove |
+| AURENZA | Current Indian brand/site and trademark filing | Remove |
+| EVORIAH | Active Etsy fashion/jewellery store | Remove |
+| ORANESSA | Existing social/video service name | Remove |
+| MARIVANTA | Active UAE shipping/logistics company and exact domain | Remove — travel/transport adjacency |
+| ORYTHENA | Existing e-commerce storefront and established domain history | Remove |
+| NIVORAYA | Existing hotel name in Indore and a separate active game title | Remove — hospitality adjacency |
+| CEVIORA | US live/pending skincare application, class 3 | Remove |
+| MEROVANTA | Active Czech registered company | Remove |
+| VALORYN | US live/pending mark and active UK business uses | Remove |
+| TRELOVIA | US live/pending clothing mark, class 25 | Remove |
+
+### Round 4 — additional names and sound-alike checks
+
+| Candidate | Public evidence surfaced | Screening decision |
+|---|---|---|
+| ZELYVARA | Close to ZELYVRA, a 2026 US pending jewellery application; several similar ZELV-/ZELY- domains are registered | Remove — too close in sound/spelling |
+| CERYNTHIA | Existing fashion retailers sell products under this exact product name | Remove |
+| AURENVI | Active exact-name online retailer and a 2026 class 3 cosmetics mark | Remove |
+| TAVENORA | US live/pending exact-name trademark application | Remove |
+| ELORVIA | Exact-name fashion product and active social-commerce use | Remove |
+| VARELITH | Active UK company in clothing and online retail | Remove |
+| ANEVORIA | Exact-name company record surfaced (reported struck off); insufficient distinctiveness | Do not retain |
+| ORAVYNE | Active AI companion / gaming platform and matching domain | Remove |
+| SOLVETA | US live/pending class 20 furniture mark | Remove |
+| ORVELLA | US live/pending exact-name trademark application | Remove |
+| ALVENZA | Active Indian retail/e-commerce brand and domain | Remove |
+| ELUNETH | Active Dutch-registered e-commerce store | Remove |
+| EVARUNE | Active healthcare technology company/platform | Remove |
+| NUVARYA | Active exact-name Shopify store | Remove |
+| TAVELLE | Active e-commerce brand / curated shopping store | Remove |
+
+Some additional strings (including AURALENTH, ELVANTAE, QELUVIA and IRENOVAE) did not produce a strong exact-name commercial result in these search-engine passes. They are **not** marked available or clear: their sound, spelling, nearby variants, domain status and official trademark records have not passed a full check. They are not finalists.
+
+### Official-search limitations and professional scope
+
+- The official IP India search guide is available at https://ipindia.gov.in/trade-marks-before-you-apply-search-existing-trademarks. The live Public Search is https://tmrsearch.ipindia.gov.in/tmrpublicsearch/ and may require CAPTCHA/OTP. An indexed web search cannot substitute for querying that interface.
+- WIPO Global Brand Database: https://www.wipo.int/en/web/global-brand-database/index
+- EUIPO/TMview search tools and availability guidance: https://www.euipo.europa.eu/en/trade-marks/before-applying/availability
+- USPTO official search: https://www.uspto.gov/trademarks/search
+- The search should examine exact wording, spelling variants, transliterations, phonetic and conceptual similarity, owner, territory, status, filing/priority date and the goods/services descriptions. Relevant starting classes for VELORA's broad intended scope include Nice classes 35, 39, 41, 42, 43 and potentially 45, with additional classes selected only after counsel reviews the actual business model. This is a research starting point, not a legal conclusion.
+- EUIPO notes that a no-result or online database search does not rule out all challenges; similar earlier rights and relevant goods/services must also be considered. See its availability guidance above.
+- A formal Indian and international clearance search still needs to be done on actual finalist spellings. Do not purchase a domain, change the public name or create the new Pages project merely because a search engine did not return an exact match.
+
+## 7. Updated decision
+
+**No finalist selected.** The larger candidate batches have produced too many exact uses, near-spellings, active businesses or relevant-class risks. Do not force a shortlist simply to complete the naming task.
+
+Next naming work should be a fresh, pronunciation-led naming round with fewer and stronger candidates. Screen each candidate immediately across exact use, close spellings, relevant classes, business/app presence, search ambiguity and no-cost Pages slug availability. Retain only names that survive both the brand-quality test and the preliminary conflict screen. Then run the official IP India/WIPO/USPTO/EUIPO searches and obtain professional advice before founder selection.
+
+VELORA remains the working public name until a replacement is actually approved and migration-ready.
