@@ -1,6 +1,6 @@
 # VELORA — MASTER PROJECT HANDOVER SYSTEM
 
-**Version:** 1.13  
+**Version:** 1.14  
 **Last updated:** 29 November 2026  
 **Project:** VELORA  
 **Purpose:** Permanent continuity document for every new ChatGPT conversation
@@ -851,3 +851,11 @@ Still not configured: D1 binding `DB`, Amazon Creators API credentials/eligibili
 - Current working brand candidate after first open-web screen: ELAROVA (provisional only; no official Indian/global trademark clearance, domain/project slug availability or legal opinion is claimed). Do not replace public VELORA branding or create the project until exact name is screened through official trademark registers in relevant classes/markets, MCA/business registries, app stores, social handles, and Cloudflare project availability.
 - Preliminary names screened and deprioritised: OVELIA (Indian advertised marks found in classes 14 and 35 plus cosmetics usage); AUREVIA (several current/recent trademark records in different markets/classes); AVENORA (existing company/brand and USPTO application); ORRIVA (active Indian ORRIVA PAYTAB company record and finance/business association); AVIORA (existing Indian AI/event, skincare and jewelry/retail brands). These are conflict signals, not a legal determination.
 - Next release gates: rerun browser suite on the local PR build at 1440×900, 390×844 and 360×800; verify Compass answer validation, max-two selection, exact personalised output, opt-in save, reload, export and delete, and zero API calls; fix all additional failures; merge only when quality and browser are both green; then production deploy/smoke and post-deploy browser suite. Physical Android Chrome/PWA acceptance remains separate.
+
+
+# Brand-name screen update — 29 November 2026
+
+- ELAROVA is no longer a provisional candidate: exact-name e-commerce and business uses were found. No replacement finalist is selected.
+- Additional exact/near-exact conflicts include VIRELUNE (US cosmetics/UK registration/company), VEYLORA (US registered jewellery mark and current e-commerce/technology uses), AVENYRA/AVENLYRA (Indian trademark/brand use; .com registered and artist/retail uses), LUMERIVA (US class 26 filing), AELIVORA (US class 6 filing), AVELUNE (Canadian class 20 and US jewellery filings plus apparel retailer), NUVELLARA (US registration) and SOLAVELLE (Korean lifestyle brand and US filing).
+- Do not select a name solely from a search-engine no-results page or pages.dev slug availability. Official IP India Public Search and wider international trademark/company/app/social screening remain mandatory.
+- Detailed dated evidence/links and the screened-out names list are in docs/BRAND-NAME-SCREENING-2026-11-29.md.
