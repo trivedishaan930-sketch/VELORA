@@ -7,6 +7,7 @@ const routes = [
   "/travel/first-international-trip/",
   "/travel/budget-planner/",
   "/experiences/",
+  "/compass/",
   "/style/",
   "/journal/",
   "/journal/postcards-from-blue-hour/",
@@ -151,6 +152,61 @@ test("planner → budget → preparation checklist works and keeps the next-step
   await page.reload();
   await expect(page.locator('[data-check-id="passport-visa"]')).toBeChecked();
   await expect(page.locator("[data-check-count]")).toHaveText("1");
+});
+
+test("Compass creates a useful personal blueprint and saves only on explicit request", async ({ page }) => {
+  const apiRequests = [];
+  page.on("request", request => {
+    try {
+      if (new URL(request.url()).pathname.startsWith("/api/")) apiRequests.push(request.url());
+    } catch {}
+  });
+
+  await page.goto("/compass/");
+  await expect(page.locator("h1")).toContainText("Find your");
+  await expect(page.locator("#compassSavedPanel")).toBeHidden();
+
+  await page.locator('input[name="focus"][value="calm"]').check();
+  await page.locator('input[name="settings"][value="nature"]').check();
+  await page.locator('input[name="settings"][value="city"]').check();
+  await page.locator('input[name="settings"][value="coast"]').check();
+  await expect(page.locator('input[name="settings"][value="coast"]')).not.toBeChecked();
+  await page.locator('input[name="settings"][value="city"]').uncheck();
+  await page.locator('input[name="company"][value="one"]').check();
+  await page.locator('input[name="pace"][value="slow"]').check();
+  await page.locator('input[name="planning"][value="light"]').check();
+  await page.locator('input[name="priorities"][value="quiet"]').check();
+
+  await page.locator('#compassForm button[type="submit"]').click();
+  await expect(page.locator("#compassResult")).toBeVisible();
+  await expect(page.locator("#compassResultTitle")).toHaveText("The Quiet Curator");
+  await expect(page.locator("#compassResultSummary")).toContainText("nature & open space");
+  await expect(page.locator("#compassFirstMove")).toContainText("For nature-led time");
+  expect(await page.evaluate(() => localStorage.getItem("velora.compass.blueprint.v1"))).toBeNull();
+  expect(page.url()).not.toContain("focus=");
+
+  await page.locator("#saveBlueprint").click();
+  await expect(page.locator("#saveBlueprint")).toBeDisabled();
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("velora.compass.blueprint.v1")));
+  expect(stored).toMatchObject({
+    version: 1,
+    answers: { focus: "calm", settings: ["nature"], company: "one", pace: "slow", planning: "light", priorities: ["quiet"] },
+    profile: { title: "The Quiet Curator" }
+  });
+
+  await page.reload();
+  await expect(page.locator("#compassSavedPanel")).toBeVisible();
+  await page.locator("#loadSavedBlueprint").click();
+  await expect(page.locator("#compassResultTitle")).toHaveText("The Quiet Curator");
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#exportBlueprint").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("velora-experience-blueprint.txt");
+
+  await page.locator("#clearSavedBlueprint").click();
+  await expect(page.locator("#compassSavedPanel")).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem("velora.compass.blueprint.v1"))).toBeNull();
+  expect(apiRequests).toEqual([]);
 });
 
 test("style studio returns usable local styling notes", async ({ page }) => {
