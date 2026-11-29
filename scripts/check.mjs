@@ -165,7 +165,7 @@ const serviceWorkerCache = {
 const serviceWorkerCaches = {
   async match() { serviceWorkerCacheMatches += 1; return null; },
   async open() { return serviceWorkerCache; },
-  async keys() { return ['velora-shell-v15']; },
+  async keys() { return ['velora-shell-v16']; },
   async delete() { return true; }
 };
 const serviceWorkerSelf = {
@@ -191,8 +191,8 @@ async function dispatchServiceWorkerFetch(request) {
   return { handled: responsePromise !== null, response };
 }
 const serviceWorkerOrigin = siteOrigin;
-if (!serviceWorkerSource.includes('velora-shell-v15')) {
-  console.error('Service worker cache version is not v15.');
+if (!serviceWorkerSource.includes('velora-shell-v16')) {
+  console.error('Service worker cache version is not v16.');
   process.exit(1);
 }
 for (const url of [
@@ -366,7 +366,7 @@ if (!siteCss.includes('.floating-concierge{display:none}') || !siteCss.includes(
   console.error('Responsive multi-page design system checks are missing.');
   process.exit(1);
 }
-if (!serviceWorker.includes('velora-shell-v15') ||
+if (!serviceWorker.includes('velora-shell-v16') ||
     !serviceWorker.includes('service-worker-register.js') ||
     !serviceWorker.includes('manifest.webmanifest') ||
     !serviceWorker.includes('couple-sunset-walk.webp') ||
