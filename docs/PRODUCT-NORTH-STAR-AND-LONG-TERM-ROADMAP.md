@@ -1,6 +1,6 @@
 # VELORA — LONG-TERM PRODUCT NORTH STAR & BUSINESS ROADMAP
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Created:** 25 November 2026  
 **Status:** Strategic operating blueprint based on the founder-approved VELORA vision  
 **Applies to:** Product, design, engineering, content, SEO, partnerships, monetization, safety and future AI work
@@ -31,6 +31,20 @@ The unifying product is not a collection of unrelated categories. It is a connec
 **Inspiration → Personalised planning → Preparation → Experience → Memory and return**
 
 A person may arrive because they want a honeymoon, a solo confidence-building trip, an anniversary surprise, a personal style edit, a meaningful activity, a story, or help visiting India. VELORA should help them move from a vague wish to a clear, useful next step.
+
+## Founder-approved operating constraint — Product Quality First (29 November 2026)
+
+The long-term eight-department vision remains intact, but it is not a queue of features to build. The founder has set a binding rule: **VELORA will not grow by increasing feature count. Every new capability must solve a real visitor problem.**
+
+For the current phase, do not add new departments, public sections, navigation items, tools, routes or speculative integrations. Improve the capabilities already present: usefulness, task completion, accuracy, trust, privacy, accessibility, mobile performance, reliability and premium execution.
+
+A new capability is an exception, not the default. It needs evidence from real users/providers or credible task research, a documented gap in the current journey, a measurable outcome and baseline, source/data and privacy safeguards, cost/maintenance assessment, a release/rollback plan and explicit founder approval. Competitor imitation, novelty, AI branding and grant eligibility are not sufficient reasons.
+
+India Edit / India-to-India remains an internal research and pilot-validation hypothesis. It must not appear as a public option or receive a public route until the evidence and founder release gates are met.
+
+See [Product Quality First Charter](PRODUCT-QUALITY-FIRST-CHARTER.md) for the binding checklist.
+
+---
 
 ## Five strategic decisions
 
