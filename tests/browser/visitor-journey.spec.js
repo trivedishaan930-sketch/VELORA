@@ -169,7 +169,7 @@ test("Compass creates a useful personal blueprint and saves only on explicit req
   await page.locator('input[name="focus"][value="calm"]').check();
   await page.locator('input[name="settings"][value="nature"]').check();
   await page.locator('input[name="settings"][value="city"]').check();
-  await page.locator('input[name="settings"][value="coast"]').check();
+  await page.locator('input[name="settings"][value="coast"]').click();
   await expect(page.locator('input[name="settings"][value="coast"]')).not.toBeChecked();
   await page.locator('input[name="settings"][value="city"]').uncheck();
   await page.locator('input[name="company"][value="one"]').check();
