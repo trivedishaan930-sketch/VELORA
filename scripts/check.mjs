@@ -38,7 +38,7 @@ const required = [
   'index.html', 'offline.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'service-worker-register.js', 'package.json', 'site.config.json',
   'privacy/index.html', 'terms/index.html', 'safety/index.html', 'compass/index.html', 'compass.css', 'compass.js',
   'admin-products.html', 'admin-products.js', 'guide.css', 'site-pages.css', 'travel-tools.js', 'travel/index.html', 'travel/india-arrival-ready/index.html', 'travel/first-international-trip/index.html', 'travel/budget-planner/index.html', 'budget-planner.js', 'scripts/build.mjs',
-  'experiences/index.html', 'compass/index.html', 'compass.css', 'compass.js', 'style/index.html', 'journal/index.html', 'journal/postcards-from-blue-hour/index.html', 'journal/small-gestures/index.html', 'journal/a-night-with-no-itinerary/index.html', 'about/index.html',
+  'experiences/index.html', 'style/index.html', 'journal/index.html', 'journal/postcards-from-blue-hour/index.html', 'journal/small-gestures/index.html', 'journal/a-night-with-no-itinerary/index.html', 'about/index.html',
   'functions/_lib/amazon.js', 'functions/_lib/http.js',
   'functions/api/health.js', 'functions/api/products.js',
   'functions/api/admin/amazon-search.js', 'functions/api/admin/products.js', 'playwright.config.js', 'tests/browser/visitor-journey.spec.js',
@@ -559,7 +559,7 @@ const dist = path.join(root, 'dist');
 const publicFiles = [
   'index.html', 'offline.html', 'styles.css', 'app.js', 'admin-products.html', 'admin-products.js',
   'robots.txt', 'sitemap.xml', '_headers', '_routes.json', 'site-pages.css', 'sw.js', 'manifest.webmanifest', 'service-worker-register.js',
-  'experiences/index.html', 'style/index.html', 'journal/index.html', 'journal/postcards-from-blue-hour/index.html', 'journal/small-gestures/index.html', 'journal/a-night-with-no-itinerary/index.html', 'about/index.html',
+  'experiences/index.html', 'compass/index.html', 'compass.css', 'compass.js', 'style/index.html', 'journal/index.html', 'journal/postcards-from-blue-hour/index.html', 'journal/small-gestures/index.html', 'journal/a-night-with-no-itinerary/index.html', 'about/index.html',
   'public/assets/experiences/couple-sunset-walk.webp', 'public/assets/destinations/maldives.webp', 'public/assets/destinations/amalfi-coast.webp', 'public/assets/destinations/kyoto-garden.webp', 'public/icons/velora-mark.svg', 'guide.css', 'privacy/index.html', 'terms/index.html', 'safety/index.html', 'travel-tools.js', 'travel/index.html', 'travel/india-arrival-ready/index.html', 'travel/first-international-trip/index.html', 'travel/budget-planner/index.html', 'budget-planner.js'
 ];
 const missingDist = publicFiles.filter(file => !fs.existsSync(path.join(dist, file)));
@@ -570,7 +570,7 @@ if (missingDist.length) {
 for (const route of ['/', '/experiences/', '/travel/', '/style/', '/journal/', '/about/']) {
   const routeFile = route === '/' ? 'index.html' : path.join(route.slice(1), 'index.html');
   const outputHtml = fs.readFileSync(path.join(dist, routeFile), 'utf8');
-  const navigationHasCompass = /<(?:nav|div) class="(?:page-nav|mobile-nav|guide-nav-links)"[^>]*>[\\s\\S]*?href="\\/compass\\/"/.test(outputHtml);
+  const navigationHasCompass = /<(?:nav|div) class="(?:page-nav|mobile-nav|guide-nav-links)"[^>]*>[\s\S]*?href="\/compass\/"/.test(outputHtml);
   if (!navigationHasCompass) {
     console.error('Compass navigation link missing from public route:', route);
     process.exit(1);
